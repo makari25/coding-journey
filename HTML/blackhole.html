@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Black Hole Simulation</title>
+  <style>
+    :root{
+      --bg1:#02030a;
+      --bg2:#000000;
+      --panel:#0f1720;
+      --muted: rgba(255,255,255,0.6);
+      --accent-from: #6366f1; /* indigo */
+      --accent-to: #ec4899;   /* pink */
+      --glass: rgba(255,255,255,0.03);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body{height:100%;margin:0;font-family:var(--font-sans);background:linear-gradient(180deg,var(--bg1),var(--bg2));color:#e6eef8}
+    .container{max-width:1200px;margin:28px auto;padding:18px;display:flex;gap:18px;align-items:flex-start}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);border-radius:14px;padding:14px;box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    .left{flex:1;min-height:520px;overflow:hidden}
+    .right{width:300px;display:flex;flex-direction:column;gap:12px}
+    canvas{width:100%;height:520px;display:block;border-radius:10px;background:transparent}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:4px 0 0;color:rgba(230,238,248,0.75);font-size:13px}
+    .controls{display:flex;gap:8px;align-items:center}
+    button.btn{background:linear-gradient(90deg,var(--accent-from),var(--accent-to));border:none;color:white;padding:8px 12px;border-radius:8px;cursor:pointer}
+    button.ghost{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04);color: #dbeafe;padding:8px 12px;border-radius:8px;cursor:pointer}
+    .panel{background:var(--glass);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+    .stage-btn{display:block;text-align:left;padding:10px;border-radius:8px;background:rgba(255,255,255,0.02);color:#dbeafe;border:1px solid rgba(255,255,255,0.02);cursor:pointer;margin-bottom:8px}
+    .stage-btn.active{background:linear-gradient(90deg,var(--accent-from),var(--accent-to));color:white;box-shadow:0 6px 20px rgba(99,102,241,0.12)}
+    label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+    input[type="range"]{width:100%}
+    .small{font-size:12px;color:rgba(230,238,248,0.7)}
+    .footer-tip{font-size:12px;color:rgba(230,238,248,0.6);padding:10px;border-radius:8px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.02)}
+    .row{display:flex;gap:8px;align-items:center}
+    .checkbox{display:inline-flex;gap:8px;align-items:center}
+    @media (max-width:920px){
+      .container{flex-direction:column;padding:12px}
+      .right{width:100%}
+      canvas{height:400px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card left">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div>
+          <h1>Black Hole — Interactive Simulation</h1>
+          <p class="lead">Explore infall stages, accretion, event horizon and singularity — use controls to experiment.</p>
+        </div>
+        <div class="controls">
+          <button id="playBtn" class="btn">Pause</button>
+          <button id="resetStageBtn" class="ghost">Reset Stage</button>
+        </div>
+      </div>
+
+      <div style="position:relative" class="panel">
+        <canvas id="canvas"></canvas>
+      </div>
+    </div>
+
+    <div class="card right">
+      <div class="panel">
+        <label>Stage</label>
+        <div id="stageList"></div>
+      </div>
+
+      <div class="panel">
+        <label>Gravity scale: <span id="gravVal">1.00</span></label>
+        <input id="gravRange" type="range" min="0.2" max="3" step="0.01" value="1"/>
+        <label style="margin-top:10px">Particles: <span id="particlesVal">260</span></label>
+        <input id="particlesRange" type="range" min="80" max="600" step="10" value="260"/>
+        <div style="margin-top:10px" class="row">
+          <label class="checkbox"><input id="vectorsChk" type="checkbox"/> <span class="small">Show velocity vectors</span></label>
+        </div>
+      </div>
+
+      <div class="panel small">
+        <strong>How to use</strong>
+        <ul style="margin:6px 0 0 16px;padding:0">
+          <li>Click stage buttons to jump between stages.</li>
+          <li>Use gravity & particle sliders to see different behaviors.</li>
+          <li>Pause to inspect, then resume to continue the infall.</li>
+        </ul>
+      </div>
+
+      <div class="footer-tip">Tip: Try "Approach" → "Accretion" → "Event Horizon" quickly for dramatic visuals.</div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    // Canvas + device pixel ratio setup
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    let DPR = Math.max(1, window.devicePixelRatio || 1);
+
+    function fitCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * DPR;
+      canvas.height = rect.height * DPR;
+      canvas.style.width = rect.width + 'px';
+      canvas.style.height = rect.height + 'px';
+    }
+    // initial fit
+    fitCanvas();
+    window.addEventListener('resize', () => { fitCanvas(); });
+
+    // Controls
+    const playBtn = document.getElementById('playBtn');
+    const resetStageBtn = document.getElementById('resetStageBtn');
+    const gravRange = document.getElementById('gravRange');
+    const gravVal = document.getElementById('gravVal');
+    const particlesRange = document.getElementById('particlesRange');
+    const particlesVal = document.getElementById('particlesVal');
+    const vectorsChk = document.getElementById('vectorsChk');
+    const stageListEl = document.getElementById('stageList');
+
+    // Simulation state
+    let running = true;
+    let stage = 0;
+    let gravityScale = parseFloat(gravRange.value);
+    let particleCount = parseInt(particlesRange.value, 10);
+    let showVectors = false;
+    let simTime = 0;
+
+    // Stages configuration
+    const stages = [
+      { name: 'Distant', description: 'Particles orbit calmly, far from the black hole.', gravity: 0.4, diskIntensity: 0.2, particleSpeed: 0.6 },
+      { name: 'Approach', description: 'Gravity pulls stronger — orbits become elliptical and chaotic.', gravity: 1.0, diskIntensity: 0.7, particleSpeed: 1.0 },
+      { name: 'Accretion', description: 'A bright accretion disk forms; matter spirals in and heats up.', gravity: 2.2, diskIntensity: 1.6, particleSpeed: 1.6 },
+      { name: 'Event Horizon', description: 'Particles cross the horizon and vanish — lensing and redshift.', gravity: 5.5, diskIntensity: 2.4, particleSpeed: 2.2 },
+      { name: 'Singularity', description: 'All visible matter is swallowed; the scene collapses into darkness.', gravity: 14.0, diskIntensity: 0.6, particleSpeed: 3.4 }
+    ];
+
+    // create stage buttons
+    function renderStageButtons() {
+      stageListEl.innerHTML = '';
+      stages.forEach((s, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'stage-btn' + (i === stage ? ' active' : '');
+        btn.innerHTML = '<strong>' + s.name + '</strong><div style="font-size:12px;color:rgba(230,238,248,0.65);margin-top:6px">' + s.description + '</div>';
+        btn.addEventListener('click', () => { setStage(i); });
+        stageListEl.appendChild(btn);
+      });
+    }
+
+    // Particle system
+    let particles = [];
+    let lastNow = performance.now();
+    function resetParticles(count) {
+      particles = [];
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const baseR = Math.min(w, h) * 0.06;
+      const eventRadius = baseR * 2.6;
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = Math.pow(Math.random(), 1.8) * Math.min(w, h) * 0.45 + eventRadius * 1.2;
+        const px = cx + Math.cos(angle) * dist;
+        const py = cy + Math.sin(angle) * dist * (0.9 + Math.random() * 0.2);
+        const speed = (0.2 + Math.random() * 0.9);
+        particles.push({
+          x: px, y: py,
+          vx: -Math.sin(angle) * speed * 0.3,
+          vy: Math.cos(angle) * speed * 0.3,
+          age: 0,
+          mass: 1,
+          colorSeed: Math.random(),
+          alive: true
+        });
+      }
+    }
+
+    // Draw helpers
+    function clearBackground(w,h) {
+      const g = ctx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, '#02030a');
+      g.addColorStop(1, '#000000');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    function drawStarfield(w,h,t) {
+      const num = 60;
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < num; i++) {
+        const x = (Math.sin((i + t * 0.6) * 12.34) * 0.5 + 0.5) * w;
+        const y = (Math.cos((i + t * 0.3) * 7.21) * 0.5 + 0.5) * h;
+        const s = (Math.abs(Math.sin(i + t * 0.2)) * 0.8 + 0.2) * 1.6 * DPR;
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(255,255,255,' + (0.02 + 0.05 * Math.abs(Math.sin(i + t))) + ')';
+        ctx.arc(x, y, s, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawAccretionDisk(cx,cy,coreR,intensity,t) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const rings = 6;
+      for (let i = 0; i < rings; i++) {
+        const r = coreR * (2.6 + i * 0.9);
+        const ang = t * (0.05 + i * 0.02) * ((i % 2 === 0) ? 1 : -1);
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, r * (1 + 0.02 * Math.sin(t + i)), r * (0.36 + 0.02 * i), ang, 0, Math.PI*2);
+        const g = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+        const a = Math.min(1, 0.12 * intensity + i * 0.02);
+        g.addColorStop(0, 'rgba(255,180,60,' + (a*0.9) + ')');
+        g.addColorStop(0.5, 'rgba(220,130,40,' + a + ')');
+        g.addColorStop(1, 'rgba(160,60,30,' + (a*0.9) + ')');
+        ctx.fillStyle = g;
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawCore(cx,cy,R,eventRadius,stageIdx) {
+      ctx.save();
+      const ringR = eventRadius * (1 + 0.06 * Math.sin(simTime));
+      const ringWidth = Math.max(2, eventRadius * 0.12);
+      const grad = ctx.createRadialGradient(cx, cy, R * 0.8, cx, cy, ringR + ringWidth);
+      grad.addColorStop(0, 'rgba(0,0,0,1)');
+      grad.addColorStop(0.6, 'rgba(40,20,60,0.8)');
+      grad.addColorStop(0.95, 'rgba(120,90,200,0.05)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, ringR + ringWidth, 0, Math.PI*2);
+      ctx.fill();
+
+      const coreGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 3);
+      coreGrad.addColorStop(0, 'rgba(0,0,0,1)');
+      coreGrad.addColorStop(0.6, 'rgba(0,0,0,1)');
+      coreGrad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = coreGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * 2.8 + (stageIdx >= 3 ? R * 2.0 : 0), 0, Math.PI*2);
+      ctx.fill();
+
+      if (stageIdx < 3) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.02)';
+        ctx.lineWidth = 1 * DPR;
+        ctx.beginPath();
+        ctx.arc(cx, cy, eventRadius, 0, Math.PI*2);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawParticle(x,y,hue,light,alpha,size) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.globalAlpha = alpha;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, Math.max(2, 8 * (size || 1)) * DPR);
+      g.addColorStop(0, 'hsla(' + hue + ', 90%, ' + Math.min(70, light) + '%, 1)');
+      g.addColorStop(0.5, 'hsla(' + hue + ', 80%, ' + Math.min(50, light - 10) + '%, 0.6)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.arc(x, y, Math.max(1, 6 * (size || 1)) * DPR, 0, Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function lensingDistortion(dist, max) {
+      const d = Math.min(1, dist / max);
+      return 0.55 + Math.pow(d, 0.5) * 0.5 + 0.03 * (1 - d);
+    }
+
+    function createFlare(cx,cy,hue,light) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.beginPath();
+      ctx.strokeStyle = 'hsla(' + hue + ',80%,' + Math.min(70,light) + '%,0.9)';
+      ctx.lineWidth = 2.4 * DPR;
+      ctx.arc(cx, cy, Math.random() * 8 + 6, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawHUD(stageIdx) {
+      ctx.save();
+      ctx.font = (12 * DPR) + 'px Inter, ui-sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.textAlign = 'left';
+      ctx.fillText('Stage: ' + stages[stageIdx].name, 18 * DPR, 28 * DPR);
+      ctx.font = (10 * DPR) + 'px Inter, ui-sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.6)';
+      ctx.fillText(stages[stageIdx].description, 18 * DPR, 42 * DPR);
+      ctx.restore();
+    }
+
+    // Simulation step
+    let raf = null;
+    function step(now) {
+      const dt = Math.min(40, now - lastNow);
+      lastNow = now;
+      simTime += dt / 1000;
+
+      // adapt sizes to current canvas
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const R = Math.min(w, h) * 0.06;
+      const eventRadius = R * 2.6;
+
+      // adaptive stage parameters
+      const s = stages[stage];
+      const gravity = s.gravity * gravityScale;
+      const diskIntensity = s.diskIntensity;
+      const particleSpeedBoost = s.particleSpeed;
+
+      // background
+      clearBackground(w,h);
+      drawStarfield(w,h, now / 10000);
+
+      // accretion disk
+      drawAccretionDisk(cx,cy,R,diskIntensity, simTime / 5);
+
+      // update particles
+      ctx.save();
+      for (let p of particles) {
+        if (!p.alive) continue;
+        p.age += dt / 1000;
+        const dx = cx - p.x;
+        const dy = cy - p.y;
+        const dist = Math.sqrt(dx*dx + dy*dy) + 0.0001;
+
+        const accel = (gravity * 1000 * p.mass) / (dist * dist);
+        const ax = (dx / dist) * accel * (dt / 1000);
+        const ay = (dy / dist) * accel * (dt / 1000);
+
+        p.vx += ax * particleSpeedBoost;
+        p.vy += ay * particleSpeedBoost;
+
+        const tangentFactor = Math.max(0, Math.min(1, (1 - Math.exp(-dist / (R * 6))) * 1.2));
+        const tangential = tangentFactor * diskIntensity * 0.02;
+        p.vx += -dy / dist * tangential;
+        p.vy += dx / dist * tangential;
+
+        p.x += p.vx * (dt / 16.666);
+        p.y += p.vy * (dt / 16.666);
+
+        const heat = Math.max(0, 1 - dist / (Math.min(w, h) * 0.6));
+        const hue = 200 - p.colorSeed * 100 - heat * 120;
+        const light = Math.max(20 + heat * 80, 20);
+        const alpha = Math.max(0.08, Math.min(1, 0.06 + heat * 1.6 - p.age * 0.002));
+
+        const lens = lensingDistortion(dist, R * 6);
+        const drawX = cx + (p.x - cx) * lens;
+        const drawY = cy + (p.y - cy) * lens;
+
+        drawParticle(drawX, drawY, hue, light, alpha, Math.max(0.8, 1.6 - dist / (R * 6)));
+
+        if (showVectors) {
+          ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+          ctx.lineWidth = 0.5 * DPR;
+          ctx.beginPath();
+          ctx.moveTo(drawX, drawY);
+          ctx.lineTo(drawX + p.vx * 6, drawY + p.vy * 6);
+          ctx.stroke();
+        }
+
+        if (dist < R * (1.0 + (stage >= 3 ? 1.9 : 0.1))) {
+          p.alive = false;
+          createFlare(cx,cy,hue,light);
+        }
+      }
+      ctx.restore();
+
+      // draw core & horizon
+      drawCore(cx,cy,R,eventRadius,stage);
+
+      // recycle dead particles (unless singularity)
+      if (stage < 4) {
+        const aliveCount = particles.filter(p=>p.alive).length;
+        if (aliveCount < particleCount) {
+          for (let i = 0; i < Math.min(6, particleCount - aliveCount); i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const dist = Math.min(w, h) * (0.38 + Math.random() * 0.2);
+            const px = cx + Math.cos(angle) * dist;
+            const py = cy + Math.sin(angle) * dist * (0.9 + Math.random() * 0.2);
+            const speed = (0.2 + Math.random() * 0.9);
+            particles.push({
+              x: px, y: py,
+              vx: -Math.sin(angle) * speed * 0.3,
+              vy: Math.cos(angle) * speed * 0.3,
+              age: 0, mass: 1, colorSeed: Math.random(), alive: true
+            });
+          }
+        }
+      }
+
+      drawHUD(stage);
+
+      if (stage === 4) {
+        // singularity — fade to black
+        ctx.fillStyle = 'rgba(0,0,0,0.06)';
+        ctx.fillRect(0,0,w,h);
+      }
+
+      if (running) raf = requestAnimationFrame(step);
+    }
+
+    // control helpers
+    function setStage(i) {
+      stage = i;
+      renderStageButtons();
+      // slight visual reset: increase gravity momentarily and age reset of particles
+      for (let p of particles) { p.age = 0; }
+      if (stage === 4) {
+        // singularity: clear most particles for dramatic collapse
+        for (let p of particles) p.alive = false;
+      }
+    }
+
+    // init
+    renderStageButtons();
+    function init() {
+      fitCanvas();
+      particles = [];
+      resetParticles(particleCount);
+      lastNow = performance.now();
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(step);
+    }
+
+    // event binding
+    playBtn.addEventListener('click', () => {
+      running = !running;
+      playBtn.textContent = running ? 'Pause' : 'Play';
+      if (running) { lastNow = performance.now(); raf = requestAnimationFrame(step); }
+      else cancelAnimationFrame(raf);
+    });
+
+    resetStageBtn.addEventListener('click', () => { setStage(0); });
+
+    gravRange.addEventListener('input', (e) => {
+      gravityScale = parseFloat(e.target.value);
+      gravVal.textContent = gravityScale.toFixed(2);
+    });
+    particlesRange.addEventListener('input', (e) => {
+      particleCount = parseInt(e.target.value, 10);
+      particlesVal.textContent = particleCount;
+      // moderate immediate resize of system
+      resetParticles(particleCount);
+    });
+    vectorsChk.addEventListener('input', (e) => { showVectors = !!e.target.checked; });
+
+    // start
+    init();
+
+    // keep UI in sync when page regains focus (useful after tab switch)
+    window.addEventListener('focus', () => {
+      if (running && !raf) { lastNow = performance.now(); raf = requestAnimationFrame(step); }
+    });
+
+  })();
+  </script>
+</body>
+</html>
