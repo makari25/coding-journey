@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gradient</title>
+  <style>
+    #grad1 {
+      height: 100px;
+      background: -webkit-linear-gradient(pink, green);
+      background: -o-linear-gradient(pink, green);
+      background: -moz-linear-gradient(pink, green);
+      background: linear-gradient(pink, green);
+    }
+	  
+    #grad2 {
+      height: 100px;
+      width: 550px;
+      background: -webkit-radial-gradient(red 5%, green 15%, pink 60%);
+      background: -o-radial-gradient(red 5%, green 15%, pink 60%);
+      background: -moz-radial-gradient(red 5%, green 15%, pink 60%);
+      background: radial-gradient(red 5%, green 15%, pink 60%);
+    }
+	
+	 #grad3 {
+      height: 100px;
+      width: 550px;
+      background: -webkit-repeating-radial-gradient(blue, yellow 10%, green 15%);
+      background: -o-repeating-radial-gradient(blue, yellow 10%, green 15%);
+      background: -moz-repeating-radial-gradient(blue, yellow 10%, green 15%);
+      background: repeating-radial-gradient(blue, yellow 10%, green 15%);
+    }
+  </style>
+</head>
+<body>
+  <div id="grad1"></div>
+  <br/>
+  <br/>
+  <br/>
+  <div id="grad2"></div>
+  
+   <br/>
+  <br/>
+   <div id="grad3"></div>
+</body>
+</html>

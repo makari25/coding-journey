@@ -1,0 +1,72 @@
+<html>
+<head>
+  <style>
+    div#myDiv {
+      width: 150px;
+      height: 150px;
+      background-color: red;
+      -webkit-animation-name: colorChangeSimple; /* Safari */
+      -webkit-animation-duration: 4s;  /* Safari */
+      animation-name: colorChangeSimple;
+      animation-duration: 4s;
+      animation-iteration-count: infinite;
+    }
+    
+    div#myDiv1 {
+      width: 150px;
+      height: 150px;
+      background-color: red;
+      position: relative;
+      -webkit-animation-name: colorChangeComplex; /* Safari */
+      -webkit-animation-duration: 8s;  /* Safari */
+      -webkit-animation-delay: 2s;     /* Safari */
+      -webkit-animation-iteration-count: infinite; /* Safari */
+      animation-name: colorChangeComplex;
+      animation-duration: 8s;
+      animation-delay: 2s;
+      animation-iteration-count: infinite;
+      margin-top: 20px;
+    }
+    
+    /* First animation (simple color change) */
+    @-webkit-keyframes colorChangeSimple {
+      from {background-color: red;}
+      to {background-color: yellow;}
+    }
+     
+    @keyframes colorChangeSimple {
+      from {background-color: red;}
+      to {background-color: yellow;}
+    }
+    
+    /* Second animation (color change with square movement) */
+    @-webkit-keyframes colorChangeComplex {
+      0% {background-color: red; left:0px; top:0px;}
+      12.5% {background-color: yellow; left:200px; top:0px;} /* Right */
+      25% {background-color: blue; left:200px; top:200px;} /* Down */
+      37.5% {background-color: purple; left:0px; top:200px;} /* Left */
+      50% {background-color: green; left:0px; top:0px;} /* Up (complete square) */
+      62.5% {background-color: orange; transform: scale(1.2);} /* Grow */
+      75% {background-color: pink; transform: scale(1) rotate(0deg);} /* Return to normal */
+      87.5% {background-color: cyan; transform: rotate(360deg);} /* Spin */
+      100% {background-color: red; transform: rotate(0deg);} /* Reset */
+    }
+    
+    @keyframes colorChangeComplex {
+      0% {background-color: red; left:0px; top:0px;}
+      12.5% {background-color: yellow; left:200px; top:0px;} /* Right */
+      25% {background-color: blue; left:200px; top:200px;} /* Down */
+      37.5% {background-color: purple; left:0px; top:200px;} /* Left */
+      50% {background-color: green; left:0px; top:0px;} /* Up (complete square) */
+      62.5% {background-color: orange; transform: scale(1.2);} /* Grow */
+      75% {background-color: pink; transform: scale(1) rotate(0deg);} /* Return to normal */
+      87.5% {background-color: cyan; transform: rotate(360deg);} /* Spin */
+      100% {background-color: red; transform: rotate(0deg);} /* Reset */
+    }
+  </style>
+</head>
+<body>
+  <div id="myDiv"></div>
+  <div id="myDiv1"></div>
+</body>
+</html>

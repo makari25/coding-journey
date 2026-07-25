@@ -1,0 +1,17 @@
+ <style type="text/css">
+	    h1{
+		
+		   color: blue;
+		}
+		h2{
+		   
+		   color:green;
+		   text-decoration:underline
+		}
+		b, i{
+		text-decoration:underline
+		}
+		p b{
+		  background-color:limegreen
+		}
+	 </style>
