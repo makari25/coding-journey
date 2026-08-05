@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>validations</title>
+  <script type="text/javascript">
+    function validate() {
+      if(document.myForm.Name.value == "") {
+        alert("please enter your name!");
+        document.myForm.Name.focus();
+        return false;
+      }
+      
+      if(document.myForm.email.value == "") {
+        alert("please enter your email!");
+        document.myForm.email.focus();
+        return false;
+      }
+      
+      if(document.myForm.zip.value == "" ||
+        isNaN(document.myForm.zip.value) ||
+        document.myForm.zip.value.length != 5) {
+        alert("please provide the zip in the format #####.");
+        document.myForm.zip.focus();
+        return false;
+      }
+      
+      if(document.myForm.country.value == "-1") {
+        alert("please enter your country!");
+        document.myForm.country.focus();
+        return false;
+      }
+      
+      return true;
+    }
+  </script>
+</head>
+<body>
+  <form name="myForm" action="#" onsubmit="return validate()">
+   <table cellspacing="2" cellpadding="2" border="1">
+     <tr>
+       <td align="right">Name</td>
+       <td><input type="text" name="Name"/></td>
+     </tr>
+       
+     <tr>
+       <td align="right">email</td>
+       <td><input type="text" name="email"/></td>
+     </tr>
+     
+     <tr>
+       <td align="right">zip code</td>
+       <td><input type="text" name="zip"/></td>
+     </tr>
+     
+     <tr>
+       <td align="right">country</td>
+       <td>
+         <select name="country">
+           <option value="-1" selected>[choose yours]</option>
+           <option value="1">India</option>
+           <option value="2">kenya</option>
+           <option value="3">DRC</option>
+         </select>
+       </td>
+     </tr>
+     
+     <tr>
+       <td align="right"></td>
+       <td><input type="submit" value="submit"/></td>
+     </tr>
+   </table>
+  </form>
+</body>
+</html>

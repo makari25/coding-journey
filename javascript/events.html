@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Image Events</title>
+  <script type="text/javascript">
+    function MouseOver() {
+      document.images["img1"].src = "logo.png";
+    }
+
+    function MouseOut() {
+      document.images["img1"].src = "log2.png";
+    }
+
+    function Load() {
+      document.images["img1"].src = "log2.png";
+    }
+  </script>
+</head>
+<body onload="Load()">
+  <img name="img1" src="log2.png" onmouseover="MouseOver()" onmouseout="MouseOut()" />
+</body>
+</html>

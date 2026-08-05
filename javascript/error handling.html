@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>functions</title>
+  
+  <script language="javascript" type="text/javascript">
+     function myFund()
+	 {
+	    
+		var a = 100;
+		try
+		{
+		   var a = a.toUpperCase();
+		   alert("Value of variable a is : " + a);
+		
+		}
+	    catch ( e )
+		{
+		
+		   alert("Error");
+		}
+	    finally
+		{
+		  alert("finally block will always execute!" );
+		
+		}
+	 }
+  </script>
+</head>
+<body>
+  <p>click the following button to see the result</p>
+  
+  <form>
+  <input type="button" onclick="myFund()" value="say Hello">
+  
+  </form>
+</body>
+</html>

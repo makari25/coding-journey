@@ -1,0 +1,30 @@
+<html>
+<head>
+<tittle align = "center"> do while loop</tittle>
+<br />
+</head>
+<body>
+<script language = "javascript" type = "text/javascript">
+  var actualpin = "5050";
+  var pin;
+  var count = 0;
+  do
+  {
+  pin = prompt("enter your mpesa pin" , "enter...");
+  count++;
+  }
+  while(pin != actualpin && count < 3);
+  if(pin == actualpin)
+  {
+  document.write("welcome user");
+	}
+	else
+	{
+	
+	document.write("account locked");
+	}
+	
+</script>
+
+</body>
+</html>

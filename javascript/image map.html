@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Using JavaScript Image Map</title>
+  <script type="text/javascript">
+    function showTutorial(name) {
+      document.myform.stage.value = name;
+    }
+  </script>
+</head>
+<body>
+  <form name="myform">
+    <input type="text" name="stage" size="20" />
+  </form>
+  
+  <!-- Create Mapping -->
+  <img src="usermap.gif" alt="htmlmap.gif" border="0" usemap="#tutorials"/>
+  
+  <map name="tutorials">
+    <area shape="poly"
+      coords="74,0,113,29,98,72,52,72,38,27"
+      href="http://www.tutorialspoint.com/perl/index.htm" alt="Perl Tutorial"
+      target="_self"
+      onmouseover="showTutorial('perl')"
+      onmouseout="showTutorial('')"/>
+     
+    <area shape="rect"
+      coords="22,83,126,125"
+      href="http://www.tutorialspoint.com/html/index.htm" alt="HTML Tutorial"
+      target="_self"
+      onmouseover="showTutorial('html')"
+      onmouseout="showTutorial('')"/>
+     
+    <area shape="circle"
+      coords="73,168,32"
+      href="http://www.tutorialspoint.com/php/index.htm" alt="PHP Tutorial"
+      target="_self"
+      onmouseover="showTutorial('PHP')"
+      onmouseout="showTutorial('')"/>
+  </map>
+</body>
+</html>

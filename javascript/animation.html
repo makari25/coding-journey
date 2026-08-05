@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>animation</title>
+  <script type="text/javascript">
+  var arr = new Array("logo.png", "log2.png", "logo.png", "log2.png");
+  var i = 1;
+  var ref;
+    function piclibrary() 
+	{
+      document.images[0].src = arr[i];
+	  i++;
+	  if(i > 3)
+	    i = 0;
+    }
+
+      function start() 
+	 {
+      ref = setInterval("piclibrary()", 1000);
+      }
+	  
+	   function stop() 
+	 {
+     clearIntervals(ref);
+      }
+  </script>
+</head>
+<body onload = "start()">
+  <img src = "logo.png" name = "img1" onmouseover = "stop()" onmouseout = "start()"/>
+</body>
+</html>

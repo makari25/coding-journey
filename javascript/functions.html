@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>functions</title>
+  
+  <script language="javascript" type="text/javascript">
+      function sayHello()
+	  {
+	    document.write("Hello There");
+	  
+	  }
+	  
+	  
+	  function sayHello(name, age)
+	  {
+	     if(name == "" || age == "")
+		        return;
+	    document.write(name + " is " + age + "years old.");
+	  
+	  }
+  </script>
+</head>
+<body>
+  <p>click the following button to call the function</p>
+  
+  <form>
+  <input type="button" onclick="sayHello()" value="say Hello">
+  <br />
+  <input name="t1" placeholder="enter name" /><br />
+   <input name="t2" placeholder="enter age" /><br />
+    <input type="button" onclick="sayHello(t1.vale, t2.value)" value="click here">
+  
+  </form>
+</body>
+</html>
