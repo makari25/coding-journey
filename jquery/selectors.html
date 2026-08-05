@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>selectors</title>
+  <script src="node_modules/jquery/dist/jquery.min.js"></script>
+  <script src="app.js"></script>
+</head>
+<body>
+  <h1>selectors</h1>
+
+  <p class="weather"></p>
+  <p id="temp"></p>
+  <p name="tiger"></p>
+
+  <ul>
+    <li>Pizza</li>
+    <li>Burger</li>
+    <li>Noodles</li>
+    <li>Shawarma</li>
+    <li>Choma Ya Mbuzi</li>
+  </ul>
+
+  <ul>
+    <li>WWE</li>
+     <li>AEW</li>
+      <li>TNA</li>
+       <li>TNT</li>
+  </ul>
+<script>
+$(".weather").text("Rainy");
+$("#temp").text("25");
+$("[name=tiger]").text("my name is tiger");
+
+$("p").css("color","Green");
+
+$("ul li:first").css("color","blue")
+$("ul li:first-child").css("color","red");
+$("ul li:eq(2)").css("color","orange");
+$("ul li:nth-child(2)").css("color","blue");
+$("ul li:even").css("font-size","28px");
+//$("*").css("color","violet");
+</script>
+</body>
+</html>

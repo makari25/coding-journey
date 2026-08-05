@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>javascript built-in functions</title>
+  <script src="node_modules/jquery/dist/jquery.min.js"></script>
+  <script src="app.js"></script>
+</head>
+<body>
+  <h1>javascript  built-in functions</h1>
+<script>
+var num = 34.67;
+console.log("To fixed: ",num.toFixed(2));
+
+var numStr = num.toString();
+console.log("numStr Type: ", typeof numStr);
+
+var newStr = "Life is awesome.";
+var uppStr =  newStr.toUpperCase();
+console.log("Upper Case: ",uppStr);
+
+var lowerStr = newStr.toLowerCase();
+console.log("Lower Case: ", lowerStr);
+
+console.log("charAt: ", newStr.charAt(5));
+
+var concatStr = newStr.concat("just keep sailing");
+console.log("concat: ", concatStr);
+
+console.log("Slice: ",newStr.slice(2,3));
+
+console.log("Substring:",newStr.substr(2,8));
+
+var arr1 = [2,9,13,14,12,4,6,8];
+
+arr1.forEach(newFunction);
+
+function newFunction(item) {
+  console.log(item)
+}
+ 
+ var filterNew = arr1.filter(filterFunction);
+ console.log("Filter:", filterNew);
+
+ function filterFunction(item) {
+  return item%2==0;
+ }
+  var reverseArr = arr1.reverse();
+  console.log("Reverse: ", reverseArr);
+
+  var arr2 = ["Dog", "Goat", "Cat", "Horse"];
+  var sortArr = arr2.sort();
+  console.log("Sort: ", sortArr);
+
+  var joinArr = arr1.join();
+  console.log("Join: ",  joinArr);
+ 
+</script>
+</body>
+</html>

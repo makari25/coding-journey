@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>jquery animations</title>
+  <script src="node_modules/jquery/dist/jquery.min.js"></script>
+  <script src="app.js"></script>
+
+  <style>
+   button{
+      color: rgb(68, 0, 255);
+      display: inline-block;
+      margin: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>jquery animations </h1>
+  <button class="move">move</button>
+   <button class="grow">grow</button>
+   <button class="shrink">shrink</button>
+    <button class="reset">reset</button>
+     
+
+
+<div style="height: 250px;width: 400px; background: yellowgreen; margin: 45px;"></div>
+
+
+
+<script>
+$(".move").click(function(){
+  $("div").animate({margin:'200px 0 0 500px'},"slow");
+});
+
+$(".grow").click(function(){
+  $("div").animate({height:'400px',
+    width: '650px'},"fast");
+});
+
+$(".shrink").click(function(){
+  $("div").animate({height:'50px',
+    width: '50px'},"fast");
+});
+
+$(".reset").click(function(){
+  $("div").animate({height:'250px',
+    width: '400px',margin:'45px'},"slow");
+});
+
+
+</script>
+</body>
+</html>

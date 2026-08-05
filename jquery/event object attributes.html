@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>event object attributes</title>
+  <script src="node_modules/jquery/dist/jquery.min.js"></script>
+  <script src="app.js"></script>
+
+  <style>
+    .iAmBlue{
+      color: gold;
+    }
+  </style>
+</head>
+<body>
+  <h1>event object attributes </h1>
+
+<p>click me </p>
+<input type="text"/>
+<script>
+
+$("p").click(function(e){
+  console.log("Target: ",e.target);
+  console.log("Type: ",e.type);
+  console.log("TimeStamp: ",e.timeStamp);
+  console.log("CTRL Key: ",e.ctrlKey);
+  console.log("screenx: ",e.screenX);
+});
+
+$("input").keypress(function(event){
+  var keyPressed = event.keyCode;
+  console.log("KeyCode",keyPressed);
+});
+</script>
+</body>
+</html>

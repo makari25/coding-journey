@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>javascript functions</title>
+  <script src="node_modules/jquery/dist/jquery.min.js"></script>
+  <script src="app.js"></script>
+</head>
+<body>
+  <h1>javascript functions</h1>
+<script>
+function sum () {
+  return 4+7;
+
+}
+var i = sum();
+console.log("i:",i);
+function multiply (a,b) {
+  return a*b
+}
+var m = multiply(4,9);
+console.log("m:",m);
+(function() {
+  console.log("Self Invoked Function");
+}());
+
+var scopy = 7;
+function scopyTest(){
+  var scopy3 = 4;
+  return scopy*scopy3;
+
+}
+var j = scopyTest();
+console.log("scopy4:",scopy4);
+</script>
+</body>
+</html>

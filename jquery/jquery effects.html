@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>jquery effects</title>
+  <script src="node_modules/jquery/dist/jquery.min.js"></script>
+  <script src="app.js"></script>
+
+  <style>
+   button{
+      color: rgb(68, 0, 255);
+      display: inline-block;
+      margin: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>jquery effects </h1>
+  <button class="hide">Hide</button>
+   <button class="show">show</button>
+   <button class="toggle">toggle</button>
+    <button class="slideUp">slideUp</button>
+     <button class="slideDown">slideDown</button>
+      <button class="slideToggle">slideToggle</button>
+       <button class="fadeIn">fadeIn</button>
+        <button class="fadeOut">fadeOut</button>
+
+
+<div style="height: 400px;width: 600px; background: yellowgreen; margin: 45px;"></div>
+
+
+
+<script>
+$(".hide").click(function(){
+  $("div").hide();
+});
+
+$("show").click(function(){
+  $("div").show();
+});
+
+$(".toggle").click(function(){
+  $("div").toggle();
+});
+
+$(".slideUp").click(function(){
+  $("div").slideUp();
+});
+
+$(".slideDown").click(function(){
+  $("div").slideDown();
+});
+
+$(".slideToggle").click(function(){
+  $("div").slideToggle();
+});
+
+$(".fadeIn").click(function(){
+  $("div").fadeIn();
+});
+
+$(".fadeOut").click(function(){
+  $("div").fadeOut();
+});
+
+</script>
+</body>
+</html>

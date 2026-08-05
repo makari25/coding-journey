@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Attributes</title>
+  <script src="node_modules/jquery/dist/jquery.min.js"></script>
+  <script src="app.js"></script>
+</head>
+<body>
+  <h1>Attributes</h1>
+
+  <a href="http://www.tutoriaslspoint.com" target="_blank" class="linkMod">link me</a>
+
+  <p>click me to toggle the class</p>
+  
+<script>
+
+$("a").removeAttr("target");
+console.log($("a").hasClass("linkMod"));
+console.log($("a").hasClass("linkNod"));
+
+$("a").removeClass("linkeMod");
+$("a").addClass("linkeNod");
+
+$("p").click(function(){
+  $("a").toggleClass("linkNod");
+});
+</script>
+</body>
+</html>

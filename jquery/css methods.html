@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>CSS methods
+
+  </title>
+  <script src="node_modules/jquery/dist/jquery.min.js"></script>
+  <script src="app.js"></script>
+</head>
+<body>
+  <h1>CSS methods </h1>
+
+  <div style="background-color: aqua;">
+   this is a div
+  </div>
+
+  
+<script>
+var retCss = $("div").css("background-color");
+console.log(retCss);
+$("div").css("height","100px");
+$("div").css({"width":"100px","font-size":"40px","padding":"20px"});
+
+$("div").width("500px");
+
+var getHeight = $("div").height();
+console.log("Height: ",getHeight);
+
+var getInnerHeight = $("div").height();
+console.log("InnerHeight ",getInnerHeight);
+
+var getoffset = $("div").offset();
+console.log("offset: ",getoffset);
+
+$("div").offset({top:55,left:25});
+</script>
+</body>
+</html>

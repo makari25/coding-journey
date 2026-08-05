@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>javascript objects</title>
+  <script src="node_modules/jquery/dist/jquery.min.js"></script>
+  <script src="app.js"></script>
+</head>
+<body>
+  <h1>javascript objects</h1>
+  <div id="demo"></div>
+<script>
+var student = {
+  name: 'Ramsey',
+  age : 20,
+  roll_no : 70,
+  result : function () {
+    return 95;
+  }
+};
+$("#demo").html("<h1>Name: "+ student.name +"<br>Roll No: " + student.roll_no + " <br> Marks: " +
+  student.result() + "</h1>");
+</script>
+</body>
+</html>

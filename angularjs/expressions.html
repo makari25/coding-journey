@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+  <meta charset="UTF-8">
+  <title>AngularJS App</title>
+  <script src="node_modules/angular/angular.min.js"></script>
+  <script src="app.js"></script>
+</head>
+<body>
+<h1>EXPRESSIONS</h1> 
+<form id="form1">
+   <div ng-app="">
+    <table class="auto-style1">
+        <tr>
+            <td class="auto-style2">First Name</td>
+            <td>
+              <input type="text1" ng-model="FirstName" />
+            </td>
+        </tr>
+        <tr>
+            <td class="auto-style2">Last Name</td>
+            <td>
+              <input id="Text2" type="text" ng-model="LastName" />
+            </td>
+        </tr>
+         <tr>
+            <td class="auto-style2">Quantity</td>
+            <td>
+              <input id="Text3" type="text" ng-model="Quantity" />
+            </td>
+        </tr>
+        <tr>
+            <td class="auto-style2">Cost</td>
+            <td>
+              <input id="Text4" type="text" ng-model="Cost" value="50" />
+            </td>
+        </tr>
+        <tr>
+            <td class="auto-style2">
+              <input type="button" value="click here" 
+              ng-click="message = FirstName + ' 2' LastName + 'has to pay' + Cost *  Quantity" />
+            </td>
+            <td>
+              {{ message }}
+            </td>
+        </tr>
+    </table>
+   </div>
+</form>
+</body>
+</html>

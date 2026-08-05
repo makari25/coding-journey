@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>jquery ajax</title>
+  <script src="node_modules/jquery/dist/jquery.min.js"></script>
+  <script src="app.js"></script>
+
+  <style>
+   button{
+      color: rgb(68, 0, 255);
+      display: inline-block;
+      margin: 10px;
+      background-color: aqua;
+    }
+  </style>
+</head>
+<body>
+  <h1>jquery ajax </h1>
+  <button class="load">load</button>
+   
+     <div id="hello"></div>
+
+     <h2>ajax with local events</h2>
+      <button  class="load2">load</button>
+   
+<div id="welcome"></div>
+
+<h3>ajax global events</h3>
+ <button class="load3">load</button>
+
+ <div id="global"></div>
+
+ <h4>sending data to the server</h4>
+ <input type="text" id="name">
+ <button class="submit">Submit</button>
+ <div id="hello"></div>
+<script>
+$(".load").click(function(){
+  $("#hello").load("21.hello-ajax.html");
+});
+
+$(".load2").click(function(){
+  $.ajax({
+      url: "21.welcome-ajax.html",
+      success:function(response) {
+        $("#welcome").html(response);
+
+      },
+      error:function() {
+        alert:("unable to complete request")
+      }
+  });
+});
+
+$(".load3").click(function(){
+  $("#global").load("21.global-ajax.html");
+
+  $(document).ajaxStart(function(){
+    console.log("Ajax Request Initiated");
+  });
+  $(document).ajaxSend(function(){
+    console.log("Ajax Request Made");
+  });
+  $(document).ajaxSuccess(function(){
+    console.log("Successful");
+  });
+  $(document).ajaxComplete(function(){
+    console.log("Ajax Request Completed");
+  });
+  $(document).ajaxError(function(){
+    console.log("Error Encounterred");
+  });
+});
+
+$(".submit").click(function(){
+  var name = $('#name').val();
+  $.post(
+    "name.php",
+    { name: name},
+    function(response) {
+      $('hello').html(response);
+    }
+  );
+})
+</script>
+</body>
+</html>

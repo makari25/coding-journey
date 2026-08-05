@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>DOM traversing</title>
+  <script src="node_modules/jquery/dist/jquery.min.js"></script>
+  <script src="app.js"></script>
+</head>
+<body>
+  <h1>DOM traversing</h1>
+
+  <div>
+    <p>this is <span id="test">some</span> text </p>
+  </div>
+
+  <div id="remTest" style="background-color: blue; border: 2px solid #000; height: 120px;">
+    <p>First element in Div</p>
+    <p>Second element in Div</p>
+    <p>Third element in Div</p>
+  </div>
+ 
+  <ol>
+    <li>First child</li>
+    <li id="second-child">Second child</li>
+    <li>Third child</li>
+    <ul>
+      <li class="inner-child">Inner child</li>
+    </ul>
+  </ol>
+<script>
+var parentDisp = $("#test").parent();
+var parentsDisp = $("#test").parents();
+var parentsUntilDisp = $("#test").parentsUntil("div");
+
+console.log("parent",parentDisp);
+console.log("parents",parentsDisp);
+console.log("parentsUntilDisp",parentsUntilDisp);
+
+var findDemo = $("ol").children();
+console.log("children",childDemo);
+
+var childDemo = $("#remTest").find("p");
+console.log("find",findDemo);
+
+var sibDemo = $("second-child").siblings();
+console.log("Siblings",sibDemo);
+
+var nextDemo = $("#second-child").next();
+console.log("Next",nextDemo);
+
+var filterDemo = $("li").filter(".inner-child");
+console.log("Filter",filterDemo);
+</script>
+</body>
+</html>

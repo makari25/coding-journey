@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html ng-app="myModule">
+<head>
+  <meta charset="UTF-8">
+  <title>AngularJS App</title>
+  <script src="node_modules/angular/angular.min.js"></script>
+  <script src="app.js"></script>
+  <script src="factory service.js"></script>
+</head> 
+<body>
+  <div ng-app="mainApp" ng-controller="CalcController">
+    <p>Enter a number:<input type="number" ng-model="number" /></p>
+   <button ng-click="square()">Square</button>
+   <p>Result: {{result}} </p>
+
+  </div>
+</body>
+</html>

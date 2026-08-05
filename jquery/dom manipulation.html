@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Get content</title>
+  <script src="node_modules/jquery/dist/jquery.min.js"></script>
+  <script src="app.js"></script>
+</head>
+<body>
+  <h1>Get content </h1>
+
+<p id="test">this is fucking<b>bold</b><br/> text<br/> dude in a paragraph </p>
+<p>Name: <input type="text" id="testVal" value="Pratik"></p>
+
+<h2>set content</h2>
+<p id="test2"></p>
+<div id="test3"></div>
+  <p>Name: <input type="text" id="testVal1"></p>
+
+  <h3>Add Remove content</h3>
+  <p id="test4">Fucking text if you belive it</p>
+  <p id="test5">In a Fucking paragraph motherfucker</p>
+
+  <div id="remTest" style="background-color: blue;display: block; border: 6px solid yellow; height: 50%;">
+    <p>First element in div</p>
+     <p>second element in div</p>
+      <p>Third element in div</p>
+  </div>
+
+<script>
+var textDisp = $("#test").text();
+console.log("textDisp:",textDisp);
+
+var htmlDisp = $("#test").html();
+console.log("htmlDisp:",htmlDisp);
+
+var valDisp = $("#testVal").val();
+console.log("valDisp:",valDisp)
+
+
+$("#test2").text("This is some text in a paragraph.");
+$("#test3").html("This is some <b> text in a </b> paragraph.");
+$("#testVal1").val("Revolutionary");
+
+
+$("#test4").append("This is some text appended in a paragraph.");
+$("#test5").prepend("This is some  text prepended in a  paragraph");
+//$("#remTest").empty();
+//$("#remTest").remove();
+</script>
+</body>
+</html>

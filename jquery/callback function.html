@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>javascript callback functions</title>
+  <script src="node_modules/jquery/dist/jquery.min.js"></script>
+  <script src="app.js"></script>
+</head>
+<body>
+  <h1>javascript callback functions</h1>
+  <div id="hello">click here</div>
+  <P id="bye">click me to hide</P>
+<script>
+$("#hello").click(function(){
+  alert("hello");
+});
+
+$("#bye").click(function(){
+  $("#bye").hide(function(){
+    alert("bye");
+  });
+});
+
+
+</script>
+</body>
+</html>

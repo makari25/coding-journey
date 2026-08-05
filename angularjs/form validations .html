@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html ng-app="myModule">
+<head>
+  <meta charset="UTF-8">
+  <title>AngularJS App</title>
+  <script src="node_modules/angular/angular.min.js"></script>
+  <script src="app.js"></script>
+  <script src="script.js"></script>
+ <style>
+  input.ng-invalid {
+    background-color: yellow;
+  }
+
+  input.ng-valid {
+    background-color: lawngreen;
+  }
+  form.ng-pristine {
+    background-color: aqua;
+  }
+  form.ng-dirty {
+    background-color: mediumaquamarine;
+  }
+ </style>
+</head> 
+<body ng-app="">
+ <form name="myForm">
+  <h2>My Form</h2>
+  <input name="myName" ng-model="myName" placeholder="Enter your name"required />
+ </form>
+
+ <h2>AngularJS Sample Application</h2>
+ <div ng.app="myModule" ng-controller="formController">
+   <form name="studentForm">
+     <table border="0">
+      <tr>
+        <td>Enter first name:</td>
+        <td>
+          <input name="firstname" type="text" ng-model="firstName"
+            ng-minlength="3" ng-maxlength="15" required />
+            <span style="color: blue;">
+               <span ng-show="studentForm.firstname.$error.required">
+                First Name is required
+               </span>
+            </span>
+            <span ng-show="studentForm.firstname.$error.minlength">
+                First Name is too short do something
+               </span>
+                <span ng-show="studentForm.firstname.$error.maxlength">
+                First Name is toolong do something
+               </span>
+        </td>
+      </tr>
+      <tr>
+        <td>Last Name:</td>
+        <td>
+          <input name="lastName" type="text" ng-model="lastName" required />
+          <span style="color: aqua;" ng-show="studentForm.lastName.$error.required">Last Name is mandatory</span>
+        </td>
+      </tr>
+      <tr>
+        <td>Email:</td>
+        <td>
+          <input name="email" type="text" ng-model="email"required/>
+          <span style="color: chartreuse;">
+            <span ng-show="studentForm.email.$error.required">Email is required</span>
+            <span ng-show="studentForm.email.$error.email">Invalid email address</span>
+          </span>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <button ng-click="reset()">Reset</button>
+        </td>
+        <td>
+          <button ng-disabled="studentForm.firstname.$invalid ||
+          studentForm.lastname.$invalid || 
+          studentForm.email.$invalid" ng-click="submit()">
+             Submit
+        </button>
+        </td>
+      </tr>
+     </table>
+  </form>
+ </div>
+</body>
+</html>

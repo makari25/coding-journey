@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Attributes</title>
+  <script src="node_modules/jquery/dist/jquery.min.js"></script>
+  <script src="app.js"></script>
+</head>
+<body>
+  <h1>Attributes</h1>
+
+  <a name="link">Iam a link but i can be updated</a>
+  
+<script>
+  var getAttr = $("a").attr("name")
+  console.log(getAttr);
+//$("a").attr("href","https:www.freelance.com");
+$("a").attr({"href":"https:www.freelance.com","target":"_blank"});
+</script>
+</body>
+</html>

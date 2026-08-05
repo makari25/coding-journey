@@ -1,0 +1,27 @@
+<html>
+<head>
+    <title>Angular JS First Application</title>
+    <script src="scripts/angular.js"></script>
+</head>
+<body>
+   <h1>Sample application</h1> 
+   <div ng-app="">
+    <table border="0">
+        <tr>
+            <td><input type="checkbox" ng-model="enableDisableButton">Disable Button</td>
+            <td> <button ng-disabled="enableDisableButton">Click me!</button></td>
+        </tr>
+         <tr>
+            <td><input type="checkbox" ng-model="showHide1">show Button</td>
+            <td> <button ng-show="showHide1">Click me!</button></td>
+        </tr>
+         <tr>
+            <td><p>Total Click: {{clickCounter}} </p></td>
+            <td> <button ng-click="clickCounter = clickCounter + 2">Click me!</button></td>
+        </tr>
+    </table>
+         <p> Enter name that's your's:<input type="text" ng-model="name"/></p>
+         <p>Hello <span ng-bind="name"></span>!</p>
+   </div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html ng-app="mainApp">
+<head>
+  <meta charset="UTF-8">
+  <title>AngularJS App</title>
+  <script src="node_modules/angular/angular.min.js"></script>
+  <script src="app.js"></script>
+  <script src="scripts/angular-route.js"></script>
+</head> 
+<body>
+  <div ng-app="mainApp">
+    <p><a href="#home">Home</a></p>
+    <p><a href="#contacts">Contact Us</a></p>
+    <div ng-view></div>
+  </div>
+</body>
+</html>

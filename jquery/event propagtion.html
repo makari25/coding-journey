@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>event Propagation </title>
+  <script src="node_modules/jquery/dist/jquery.min.js"></script>
+  <script src="app.js"></script>
+
+  <style>
+    .iAmBlue{
+      color: gold;
+    }
+  </style>
+</head>
+<body>
+  <h1>event Propagation (click here too) </h1>
+<a href="www.tutorialspoint.com">click here</a>
+<p>click me  see<br/> <br/><span @mouseover>Stop Propagation(click)</span></p>
+
+<script>
+
+$("a").click(function(e){
+  e.preventDefault();
+  console.log("IsDefaultPrevented: ",e.isDefaultPrevented());
+  
+});
+
+$("span").click(function(e){
+ alert("Stop Propagation");
+ e.stopPropagation();
+  console.log("IsPropagationStopped: ",e.isPropagationStopped());
+});
+
+$("p").click(function(e){
+  alert("Hi!")
+});
+
+$("h1").click(function(e){
+  alert("Immediately Stop Propagation");
+  console.log("IsImmediatePropagationStopped: ",e.IsImmediatePropagationStopped());
+});
+
+$("h1").click(function(e){
+  alert("After Immediately Stopping Propagation.");
+});
+</script>
+</body>
+</html>
