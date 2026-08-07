@@ -1,0 +1,17 @@
+<?php
+function exception_handler($exception)
+{
+    echo "Uncaught exception: ", $exception->getMessage(), "\n";
+}
+set_exception_handler('exception_handler');
+print "enter first  number:";
+fscanf(STDIN, "%d",$x);
+echo "enter second number:";
+fscanf(STDIN, "%d",$y);
+
+
+    if ($y==0)
+    throw new Exception("Division by zero");
+    $z=$x/$y;
+    echo "result=",$z;
+?>
