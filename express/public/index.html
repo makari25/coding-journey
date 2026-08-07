@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Posts</title>
+    </head>
+    <body>
+       
+            <h1>Posts</h1>
+            <!-- Form Styling -->
+<style>
+  .form-container {
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 25px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    font-family: sans-serif;
+  }
+  .form-group { margin-bottom: 15px; }
+  .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #444; }
+  .form-group input { 
+    width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; 
+  }
+  .btn-group { display: flex; gap: 10px; }
+  .submit-btn { 
+    flex: 2; background: #28a745; color: white; border: none; padding: 10px; border-radius: 6px; cursor: pointer; font-weight: bold;
+  }
+  .get-btn { 
+    flex: 1; background: #007bff; color: white; border: none; padding: 10px; border-radius: 6px; cursor: pointer; 
+  }
+  #output { margin-top: 20px; padding: 10px; border-top: 1px solid #eee; }
+  #output div { background: #f9f9f9; padding: 8px; margin-bottom: 5px; border-radius: 4px; border-left: 4px solid #007bff; }
+</style>
+
+<div class="form-container">
+  <h2>Post Manager</h2>
+  
+  <!-- Updated ID to match: add-posts-form -->
+  <form id="add-posts-form">
+    <div class="form-group">
+      <label>Post Title</label>
+      <!-- name="title" matches your formData.get('title') -->
+      <input type="text" name="title" placeholder="What's on your mind?" required>
+    </div>
+    
+    <div class="btn-group">
+      <button type="submit" class="submit-btn">Add Post</button>
+      <!-- Updated ID to match: get-posts-btn -->
+      <button type="button" id="get-posts-btn" class="get-btn">Refresh</button>
+    </div>
+  </form>
+
+  <!-- Output container for your showPosts() function -->
+  <div id="output"></div>
+</div>
+
+</div>
+
+            <button id="get-posts-btn">Get posts</button>
+            <div id="output"></div>
+            <script src="./js/main.js"></script>
+    </body>
+</html>

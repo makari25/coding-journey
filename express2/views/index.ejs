@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.1);
+            --bg: #0f172a;
+            --accent: #38bdf8;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 2rem;
+        }
+        h1 {
+            font-weight: 300;
+            color: var(--accent);
+            text-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+        }
+        /* Modern Card List UI */
+        ul {
+            list-style: none;
+            padding: 0;
+            width: 100%;
+            max-width: 400px;
+        }
+        li {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            margin: 10px 0;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        /* Hover Effect Feature */
+        li:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <h1><%= message %></h1>
+    <ul>
+        <% people.forEach(person => { %>
+            <li><%= person %></li>
+        <% }) %>
+    </ul>
+</body>
+</html>
