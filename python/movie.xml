@@ -1,0 +1,18 @@
+<collection>
+  <movie title="The Matrix">
+    <type>Action</type>
+    <format>DVD</format>
+    <year>1999</year>
+    <rating>R</rating>
+    <stars>Keanu Reeves</stars>
+    <description>A computer hacker learns the truth about his reality.</description>
+  </movie>
+  <movie title="Finding Nemo">
+    <type>Animation</type>
+    <format>Blu-Ray</format>
+    <year>2003</year>
+    <rating>G</rating>
+    <stars>Albert Brooks</stars>
+    <description>A clownfish searches for his missing son.</description>
+  </movie>
+</collection>

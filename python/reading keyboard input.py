@@ -1,0 +1,6 @@
+name=input("enter name")
+age=input("enter age")
+print (type(name), type(age))
+age=int(input("enter age"))
+print (type(name), type(age))
+print ("name %s" %name,"age %d" %age)

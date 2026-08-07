@@ -1,0 +1,14 @@
+<collection shelf="New Arrivals">
+  <movie title="The Matrix">
+    <type>Action</type>
+    <format>DVD</format>
+    <rating>R</rating>
+    <description>A computer hacker learns about the true nature of reality.</description>
+  </movie>
+  <movie title="Finding Nemo">
+    <type>Animation</type>
+    <format>Blu-Ray</format>
+    <rating>G</rating>
+    <description>A clownfish searches for his missing son.</description>
+  </movie>
+</collection>
