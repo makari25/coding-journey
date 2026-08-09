@@ -1,0 +1,161 @@
+# ============================================
+# ANCHORS AND ALIASES
+# ============================================
+# Avoid repetition by defining once, referencing multiple times
+# Anchor: &name - defines a point to reference
+# Alias: *name - references the anchored content
+# Like variables in programming!
+
+# ============================================
+# BASIC ANCHOR AND ALIAS
+# ============================================
+
+# Define anchor with &
+defaults: &defaults
+  timeout: 30
+  retries: 3
+  backoff: 1000
+
+# Reference with *
+server1:
+  <<: *defaults          # Merge defaults here
+  host: server1.example.com
+  port: 8080
+
+server2:
+  <<: *defaults          # Same defaults
+  host: server2.example.com
+  port: 8081
+
+server3:
+  <<: *defaults          # Same defaults
+  host: server3.example.com
+  port: 8082
+
+# Equivalent to writing timeout, retries, backoff in each server
+# Without anchors, you'd repeat 3 lines × 3 servers = 9 extra lines!
+
+# ============================================
+# ALIAS WITHOUT MERGE
+# ============================================
+# Alias replaces the entire value
+
+# Define once
+common_config: &common_config
+  debug: false
+  log_level: info
+  verbose: false
+
+# Use directly (not merging, replacing)
+production_config: *common_config
+# production_config IS common_config (same content)
+
+staging_config: *common_config
+# staging_config IS common_config (same content)
+
+# ============================================
+# OVERRIDE MERGED VALUES
+# ============================================
+# Values after merge override the merged values
+
+base: &base
+  color: blue
+  size: large
+  weight: 100
+
+custom:
+  <<: *base
+  color: red        # Overrides "blue"
+  # size: large     # Inherited from base
+  # weight: 100     # Inherited from base
+  extra: value      # New key added
+
+# ============================================
+# MULTIPLE ANCHORS IN ONE DOCUMENT
+# ============================================
+
+db_defaults: &db_defaults
+  pool_size: 10
+  timeout: 30
+
+cache_defaults: &cache_defaults
+  ttl: 3600
+  max_size: 1000
+
+# Merge multiple anchors
+service:
+  <<: [*db_defaults, *cache_defaults]  # Merge both
+  name: myservice
+  # Has: pool_size, timeout, ttl, max_size from both anchors
+
+# ============================================
+# NESTED ANCHORS
+# ============================================
+
+database_config: &database_config
+  host: localhost
+  port: 5432
+  credentials:
+    username: admin
+    password: secret
+
+app1:
+  database:
+    <<: *database_config
+    name: app1_db
+
+app2:
+  database:
+    <<: *database_config
+    name: app2_db
+
+# ============================================
+# ANCHOR IN LISTS
+# ============================================
+
+common_env: &common_env
+  - NODE_ENV=production
+  - LOG_LEVEL=info
+
+#service1:
+ # env:
+   # <<: *common_env
+    #- SERVICE_NAME=service1
+
+#service2:
+ # env:
+   # <<: *common_env
+    #- SERVICE_NAME=service2
+
+# ============================================
+# ANCHOR SCOPE
+# ============================================
+# Anchors are document-scoped (can't use across documents)
+# Anchors must be defined BEFORE they're used
+
+# This would ERROR (anchor used before defined):
+# invalid: *undefined_anchor
+# defined_later: &undefined_anchor value
+
+# ============================================
+# COMPARISON WITH OTHER APPROACHES
+# ============================================
+#
+# YAML Anchors:
+#   defaults: &defaults
+#     timeout: 30
+#   server: {<<: *defaults, host: example.com}
+#
+# JSON (no equivalent - must repeat):
+#   {"defaults": {"timeout": 30},
+#    "server": {"timeout": 30, "host": "example.com"}}
+#
+# Python (variables):
+#   defaults = {"timeout": 30}
+#   server = {**defaults, "host": "example.com"}
+#
+# JavaScript (spread):
+#   const defaults = {timeout: 30};
+#   const server = {...defaults, host: "example.com"};
+#
+# YAML anchors are UNIQUE - no other data format has this built-in!

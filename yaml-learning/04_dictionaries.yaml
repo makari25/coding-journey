@@ -1,0 +1,127 @@
+# ============================================
+# DICTIONARIES (Maps/Objects/Hashes)
+# ============================================
+# Key-value pairs with indentation
+# Like JSON objects, Python dicts, JavaScript objects
+
+# ============================================
+# BASIC DICTIONARY
+# ============================================
+
+person:
+  name: Alice
+  age: 30
+  email: alice@example.com
+# JSON: {"person": {"name": "Alice", "age": 30, "email": "alice@example.com"}}
+# Python: {"person": {"name": "Alice", "age": 30, "email": "alice@example.com"}}
+
+# ============================================
+# INLINE DICTIONARY (Flow Style)
+# ============================================
+
+config: {debug: true, level: info, verbose: false}
+# Same as:
+# config:
+#   debug: true
+#   level: info
+#   verbose: false
+
+# ============================================
+# KEYS CAN BE VARIOUS TYPES
+# ============================================
+
+# String keys (most common)
+string_keys:
+  name: value
+  "quoted key": value    # Quotes for special characters
+  'single quoted': value
+
+# Number keys (parsed as numbers, not strings!)
+number_keys:
+  1: first
+  2: second
+  3: third
+# In Python: {1: 'first', 2: 'second', 3: 'third'}
+# In JSON: {"1": "first", "2": "second"} (keys must be strings!)
+
+# Boolean keys (parsed as booleans)
+bool_keys:
+  true: yes value
+  false: no value
+# In Python: {True: 'yes value', False: 'no value'}
+
+# ============================================
+# SPECIAL KEY CHARACTERS
+# ============================================
+
+special_keys:
+  # Keys with spaces need quotes
+  "first name": John
+  "last name": Doe
+  
+  # Keys with colons need quotes
+  "time:zone": UTC
+  
+  # Keys with special characters
+  "key-with-dash": value
+  "key.with.dots": value
+  "key_with_underscore": value
+  
+  # Keys that look like other types - use quotes!
+  "true": "not a boolean"
+  "123": "not a number"
+  "null": "not null"
+
+# ============================================
+# EMPTY DICTIONARY
+# ============================================
+
+empty_dict: {}
+# Or:
+# empty_dict:
+
+# ============================================
+# DICTIONARY AT ROOT LEVEL
+# ============================================
+
+name: Root Level
+version: 1.0
+description: This is a root-level dictionary
+# Most YAML files have dictionary at root
+
+# ============================================
+# COMPLEX KEY VALUES
+# ============================================
+
+# Value can be any type
+complex_values:
+  string: hello
+  number: 42
+  boolean: true
+  null_value: null
+  list: [a, b, c]
+  nested: {key: value}
+  
+# ============================================
+# KEY ORDERING
+# ============================================
+# YAML 1.1: Order preserved by most parsers
+# YAML 1.2: Order not guaranteed by spec
+# Python 3.7+: Dicts preserve insertion order
+# Go: Maps do NOT preserve order (use ordered map if needed)
+# JavaScript: Objects preserve order (mostly)
+
+ordered:
+  first: 1
+  second: 2
+  third: 3
+# Don't rely on key order for logic!
+
+# ============================================
+# WHY DICTIONARIES OVER LISTS?
+# ============================================
+# Dictionaries: When you have named/labeled data
+# Lists: When you have ordered/unnamed data
+# Example: 
+#   Use dict for user profile (name, age, email)
+#   Use list for shopping cart (item1, item2, item3)

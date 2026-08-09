@@ -1,0 +1,124 @@
+# ============================================
+# COMPLETE DATA TYPES REFERENCE
+# ============================================
+
+data_types:
+  # STRINGS
+  string_unquoted: Hello World
+  string_double: "Hello World"
+  string_single: 'Hello World'
+  
+  # INTEGERS
+  int_positive: 42
+  int_negative: -42
+  int_zero: 0
+  int_octal: 0755        # YAML 1.1: = 493
+  int_hex: 0xFF          # = 255
+  int_binary: 0b1010     # = 10
+  
+  # FLOATS
+  float_regular: 3.14159
+  float_negative: -2.5
+  float_scientific: 1.5e10
+  float_inf: .inf
+  float_neg_inf: -.inf
+  float_nan: .nan
+  
+  # BOOLEANS (YAML 1.1 - many forms!)
+  bool_true: true
+  bool_true_alt1: True
+  bool_true_alt2: TRUE
+  bool_true_alt3: yes
+  bool_true_alt4: Yes
+  bool_true_alt5: YES
+  bool_true_alt6: on
+  bool_true_alt7: On
+  bool_true_alt8: ON
+  
+  bool_false: false
+  bool_false_alt1: False
+  bool_false_alt2: FALSE
+  bool_false_alt3: no
+  bool_false_alt4: No
+  bool_false_alt5: NO
+  bool_false_alt6: off
+  bool_false_alt7: Off
+  bool_false_alt8: OFF
+  
+  # NULL
+  null_explicit: null
+  null_tilde: ~
+  null_empty:           # Empty value
+  null_word: Null
+  
+  # DATES (YAML 1.1 automatic)
+  date: 2024-01-15
+  datetime: 2024-01-15T10:30:00Z
+  datetime_offset: 2024-01-15T10:30:00+05:30
+  
+  # COLLECTIONS
+  list_simple: [a, b, c]
+  dict_simple: {key: value}
+  
+# ============================================
+# TYPE COERCION EXAMPLES
+# ============================================
+# YAML tries to be smart - sometimes TOO smart!
+
+coercion_examples:
+  # These are STRINGS (look like numbers but quoted)
+  string_number: "123"
+  string_bool: "true"
+  string_null: "null"
+  
+  # These are NUMBERS (unquoted, look like numbers)
+  actual_number: 123
+  actual_float: 3.14
+  
+  # These are BOOLEANS (YAML 1.1)
+  actual_bool_true: yes
+  actual_bool_false: no
+  
+  # BE CAREFUL! These might surprise you:
+  version_number: 1.10.0     # STRING (can't parse as number)
+  phone_number: 123-456-7890  # STRING (contains dashes)
+  zip_code: "01234"           # STRING if quoted, OCTAL if not! (YAML 1.1)
+  
+# ============================================
+# YAML 1.1 vs 1.2 DIFFERENCES
+# ============================================
+yaml_versions:
+  yaml_1_1:
+    # Interprets many values as booleans
+    yes_is_bool: yes           # boolean true
+    no_is_bool: no             # boolean false
+    on_is_bool: on             # boolean true
+    off_is_bool: off           # boolean false
+    octal_works: 0755          # integer 493
+    
+  yaml_1_2:
+    # Stricter interpretation
+    yes_is_string: yes         # string "yes"
+    no_is_string: no           # string "no"
+    on_is_string: on           # string "on"
+    off_is_string: off         # string "off"
+    octal_is_string: 0755      # string "0755"
+    
+# Most modern tools use YAML 1.2 (stricter, safer)
+# PyYAML uses 1.1 by default (watch out!)
+# Go's yaml.v3 uses 1.2
+
+# ============================================
+# HOW DIFFERENT LANGUAGES PARSE THESE
+# ============================================
+# 
+# YAML:    yes: yes
+# Python:  {"yes": True}        # PyYAML 1.1
+# Go:      map[interface{}]interface{}{"yes": true}  # yaml.v2
+# JavaScript: {yes: true}      # js-yaml
+# 
+# To avoid surprises, QUOTE values that might be misinterpreted:
+# safe: "yes"
+# safe: "no"
+# safe: "on"
+# safe: "01234"

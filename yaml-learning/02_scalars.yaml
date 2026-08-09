@@ -1,0 +1,130 @@
+# ============================================
+# SCALARS - Single Values
+# ============================================
+# Scalars are the basic data types
+# Unlike JSON which has: string, number, boolean, null
+# YAML has more types and flexible parsing
+
+# ============================================
+# STRINGS
+# ============================================
+
+# Unquoted - most common, parsed as string
+username: johndoe
+# JSON: "username": "johndoe"
+
+# Double quoted - allows escape sequences
+description: "Hello\nWorld"  # \n becomes newline
+path: "C:\\Users\\john"      # Escaped backslash
+quote: "He said \"hello\""   # Escaped quotes
+# Like strings in Java, C, JavaScript
+
+# Single quoted - literal (no escaping except '')
+literal: 'Hello\nWorld'      # \n stays as \n (two chars)
+raw: 'C:\Users\john'         # Backslash as-is
+noescape: 'Don''t worry'     # '' becomes single quote
+# Like raw strings in Python: r"..."
+
+# Plain strings - auto-detected
+# YAML tries to be smart about types!
+simple: This is a plain string
+with_numbers: Version 2.0 is here
+# Be careful! Some strings might be interpreted as other types
+
+# ============================================
+# NUMBERS
+# ============================================
+
+# Integers
+integer: 42
+negative: -10
+zero: 0
+# JSON: same syntax
+
+# Octal (leading zero) - YAML 1.1 only!
+# In YAML 1.2, 010 is just string "010"
+# Be careful with this!
+octal: 010       # YAML 1.1: = 8 (octal), YAML 1.2: = "010" (string)
+decimal: 10      # Always = 10
+
+# Hexadecimal
+hex: 0xFF        # = 255
+# JSON: doesn't support hex, would be string "0xFF"
+
+# Binary
+binary: 0b1010   # = 10
+# JSON: doesn't support binary
+
+# Floats
+float: 3.14
+negative_float: -2.5
+scientific: 1.5e10      # = 15000000000
+scientific_neg: 2.5e-3  # = 0.0025
+
+# Special float values
+infinity: .inf
+negative_inf: -.inf
+not_a_number: .nan
+# JSON: doesn't have these, would need strings
+
+# ============================================
+# BOOLEANS
+# ============================================
+
+# YAML 1.1 accepts many forms (be careful!)
+true_bool: true
+True_Bool: True
+TRUE_BOOL: TRUE
+yes_bool: yes
+Yes_Bool: Yes
+on_bool: on
+On_Bool: On
+# All of these = true in YAML 1.1!
+
+# False equivalents
+false_bool: false
+False_Bool: False
+FALSE_BOOL: FALSE
+no_bool: no
+No_Bool: No
+off_bool: off
+Off_Bool: Off
+# All of these = false in YAML 1.1!
+
+# YAML 1.2 is stricter: only true/false (recommended)
+# Use quotes to force string interpretation
+string_yes: "yes"    # String "yes", not boolean
+string_on: "on"      # String "on", not boolean
+
+# ============================================
+# NULL VALUES
+# ============================================
+
+# Multiple ways to represent null
+null_value: null
+Null_Value: Null
+NULL_VALUE: NULL
+tilde_null: ~         # Tilde is shorthand for null
+empty_null:           # Empty value = null
+
+# Use quotes to force empty string instead of null
+empty_string: ""      # Empty string, NOT null
+blank_string: " "     # Single space string
+
+# ============================================
+# DATES AND TIMES (YAML 1.1)
+# ============================================
+# ISO 8601 format auto-detected
+
+date: 2024-01-15
+datetime: 2024-01-15T10:30:00Z
+datetime_offset: 2024-01-15T10:30:00+05:30
+date_only: 2024-01-15
+# JSON doesn't have date type - would be strings
+
+# ============================================
+# WHY THESE MATTER
+# ============================================
+# Python: All these types map directly to Python types
+# JavaScript: Numbers become Number, but BigInt for large ints
+# Go: Types depend on how you unmarshal

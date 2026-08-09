@@ -1,0 +1,135 @@
+# ============================================
+# MULTI-LINE STRINGS
+# ============================================
+# YAML has excellent multi-line string support
+# Unlike JSON where you need \n everywhere
+# Like Python's triple quotes but with more control
+
+# ============================================
+# LITERAL BLOCK SCALAR (|)
+# ============================================
+# Preserves newlines exactly as written
+# Like Python's triple quotes: """..."""
+# The | is called the "literal" indicator
+
+address: |
+  123 Main Street
+  Apt 4B
+  New York, NY 10001
+  United States
+# Parsed as: "123 Main Street\nApt 4B\nNew York, NY 10001\nUnited States\n"
+# Each newline is preserved, including final newline
+
+# ============================================
+# FOLDED BLOCK SCALAR (>)
+# ============================================
+# Converts single newlines to spaces, keeps double newlines
+# Good for paragraphs that might wrap
+
+description: >
+  This is a long description that
+  will be folded into a single
+  line when parsed. Double newlines
+  create actual line breaks.
+
+
+  This is a new paragraph because
+  there was a blank line above.
+# Parsed as: "This is a long description that will be folded into a single line when parsed. Double newlines create actual line breaks.\nThis is a new paragraph because there was a blank line above.\n"
+
+# ============================================
+# STRIP MODIFIER (-)
+# ============================================
+# Removes trailing newline
+# | or > adds trailing newline by default
+
+stripped_literal: |-
+  Line 1
+  Line 2
+  Line 3
+# Parsed as: "Line 1\nLine 2\nLine 3" (no trailing \n)
+
+stripped_folded: >-
+  This will be folded
+  into one line
+  without trailing newline
+# Parsed as: "This will be folded into one line without trailing newline"
+
+# ============================================
+# KEEP MODIFIER (+)
+# ============================================
+# Keeps ALL trailing newlines as-is
+
+kept_literal: |+
+  Line 1
+  Line 2
+  
+  
+# Parsed as: "Line 1\nLine 2\n\n\n" (preserves extra blank lines)
+
+# ============================================
+# INDENTATION INDICATOR
+# ============================================
+# Control how indentation is handled
+
+indented: |2
+    This line is indented 4 spaces
+  This line is indented 2 spaces
+# The "2" means base indentation is 2 spaces
+
+# ============================================
+# PRACTICAL EXAMPLES
+# ============================================
+
+# Script content (very common use case!)
+script: |
+  #!/bin/bash
+  echo "Hello, World!"
+  for i in {1..5}; do
+    echo "Count: $i"
+  done
+
+# Certificate or key content
+private_key: |
+  -----BEGIN RSA PRIVATE KEY-----
+  MIIEpAIBAAKCAQEA0Z3VS5JJcds3xfn/ygWyF...
+  ...more key content...
+  -----END RSA PRIVATE KEY-----
+
+# HTML content
+html_content: |
+  <html>
+    <head>
+      <title>Example</title>
+    </head>
+    <body>
+      <h1>Hello</h1>
+    </body>
+  </html>
+
+# SQL query
+sql_query: |
+  SELECT u.name, u.email, o.total
+  FROM users u
+  JOIN orders o ON u.id = o.user_id
+  WHERE o.created_at > '2024-01-01'
+  ORDER BY o.total DESC
+  LIMIT 10;
+
+# ============================================
+# COMPARISON WITH OTHER FORMATS
+# ============================================
+
+# JSON (ugly!):
+# "script": "#!/bin/bash\necho \"Hello\"\nfor i in {1..5}; do\n  echo \"Count: $i\"\ndone"
+
+# Python (similar to YAML):
+# script = '''
+#   #!/bin/bash
+#   echo "Hello"
+# '''
+
+# YAML's | and > give you control over:
+# - Newline preservation (|) vs folding (>)
+# - Trailing newlines (default, -, +)
+# - Indentation handling

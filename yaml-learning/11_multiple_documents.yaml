@@ -1,0 +1,87 @@
+# ============================================
+# MULTIPLE DOCUMENTS IN ONE FILE
+# ============================================
+# Use --- to separate documents
+# Use ... to explicitly end a document (optional)
+
+# ============================================
+# FIRST DOCUMENT
+# ============================================
+---
+name: Document 1
+type: config
+version: "1.0"
+settings:
+  debug: false
+  log_level: info
+...
+# ... marks end of document (optional but explicit)
+
+# ============================================
+# SECOND DOCUMENT
+# ============================================
+---
+name: Document 2
+type: credentials
+version: "1.0"
+data:
+  username: admin
+  password: secret
+...
+
+# ============================================
+# THIRD DOCUMENT
+# ============================================
+---
+name: Document 3
+type: metadata
+tags:
+  - yaml
+  - multi-document
+  - example
+...
+
+# ============================================
+# WHY MULTIPLE DOCUMENTS?
+# ============================================
+# 1. Kubernetes: separate resources in one file
+# 2. Configuration variants: dev, staging, prod
+# 3. Related data kept together
+# 4. Reduce file count
+
+# ============================================
+# PARSING MULTIPLE DOCUMENTS
+# ============================================
+#
+# Python:
+#   import yaml
+#   with open('file.yaml') as f:
+#       docs = list(yaml.safe_load_all(f))  # Load all documents
+#       for doc in docs:
+#           print(doc)
+#
+# Go:
+#   import "gopkg.in/yaml.v3"
+#   var docs []map[string]interface{}
+#   decoder := yaml.NewDecoder(file)
+#   for decoder.Decode(&doc) == nil {
+#       docs = append(docs, doc)
+#   }
+#
+# JavaScript:
+#   const yaml = require('js-yaml');
+#   const docs = yaml.loadAll(content);
+#
+# Command line:
+#   yq 'select(document_index == 0)' file.yaml  # Get first doc
+
+# ============================================
+# EMPTY DOCUMENTS
+# ============================================
+---
+# This is an empty document (valid!)
+---
+# Another empty document
+---
+name: Not empty
+# Mix of empty and non-empty

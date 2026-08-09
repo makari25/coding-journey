@@ -1,0 +1,133 @@
+# ============================================
+# ADVANCED YAML TYPES
+# ============================================
+
+# ============================================
+# SETS (Using !!set tag)
+# ============================================
+# Sets are collections with unique values
+# Not all YAML parsers support this!
+
+unique_tags: !!set
+  ? go
+  ? python
+  ? javascript
+  #? go  # Duplicate - ignored in set
+# Python: {"go", "python", "javascript"}
+
+# ============================================
+# ORDERED MAPS (Using !!omap tag)
+# ============================================
+# Guarantees key order
+# Not all parsers support this!
+
+ordered_config: !!omap
+  - first: value1
+  - second: value2
+  - third: value3
+
+# ============================================
+# BINARY DATA (Using !!binary tag)
+# ============================================
+# Base64 encoded binary data
+# Useful for images, certificates, etc.
+
+logo: !!binary |
+  iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk
+  +M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==
+
+small_binary: !!binary SGVsbG8gV29ybGQ=  # "Hello World" in base64
+
+# ============================================
+# FLOAT NOTATION VARIANTS
+# ============================================
+
+float_notation:
+  standard: 1.234
+  no_leading_zero: .5678        # = 0.5678
+  no_trailing: 1234.            # = 1234.0
+  exponent_lowercase: 1.5e10
+  exponent_uppercase: 1.5E10
+  exponent_positive: 1.5e+10
+  exponent_negative: 1.5e-10
+
+# ============================================
+# TIMESTAMP FORMATS
+# ============================================
+
+timestamps:
+  # Date only
+  date: 2024-01-15
+  
+  # Time only (rare)
+  # time: 10:30:00  # Not standard, usually combined
+  
+  # Date and time
+  datetime: 2024-01-15T10:30:00
+  
+  # With timezone Z (UTC)
+  datetime_utc: 2024-01-15T10:30:00Z
+  
+  # With timezone offset
+  datetime_offset: 2024-01-15T10:30:00+05:30
+  datetime_negative_offset: 2024-01-15T10:30:00-08:00
+  
+  # With fractional seconds
+  datetime_frac: 2024-01-15T10:30:00.123456Z
+  
+  # Spaced format (less common)
+  datetime_spaced: 2024-01-15 10:30:00
+
+# ============================================
+# INTEGER NOTATION VARIANTS
+# ============================================
+
+integer_notation:
+  decimal: 42
+  negative: -42
+  plus_sign: +42        # Valid but unusual
+  underscored: 1_000_000  # Some parsers support this for readability
+  hex_upper: 0xFF
+  hex_lower: 0xff
+  hex_mixed: 0xFf
+  octal: 0o755           # YAML 1.2 style (explicit octal)
+  binary: 0b101010
+
+# ============================================
+# EXPLICIT TYPE TAGS
+# ============================================
+# Force a specific type interpretation
+
+explicit_types:
+  force_string: !!str 12345        # String "12345", not integer
+  force_int: !!int "42"            # Integer 42, not string
+  force_float: !!float "3.14"      # Float 3.14
+  force_bool: !!bool "true"        # Boolean true
+  #force_null: !!null "something"   # Null (value ignored!)
+  
+  # Common use case: prevent octal interpretation
+  not_octal: !!str 0755            # String "0755"
+  
+  # Common use case: preserve number precision
+  precise: !!str 0.12345678901234567890
+
+# ============================================
+# LOCAL AND GLOBAL TAGS
+# ============================================
+
+# Global tags (standard)
+global_tag: !!str hello
+
+# Local tags (custom, application-specific)
+# Format: !tagname or !namespace!tagname
+#local_tag: !custom_type
+ # field1: value1
+ # field2: value2
+
+#namespaced_tag: !com.example!user
+ # name: John
+  #role: admin
+
+# ============================================
+# MERGE KEY (<<) - Covered in detail in 10_merge_keys.yaml
+# ============================================

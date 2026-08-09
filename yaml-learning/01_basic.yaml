@@ -1,0 +1,39 @@
+# ============================================
+# BASIC YAML SYNTAX
+# ============================================
+# YAML uses INDENTATION (spaces only, no tabs!)
+# Each level of indentation = 2 spaces (convention)
+# Unlike JSON: no braces {}, no brackets [], no commas
+
+# This is a comment (like # in Python, // in JS)
+# Comments are NOT supported in JSON!
+
+# Key-value pair (like JSON object property)
+name: John Doe
+# Equivalent JSON: {"name": "John Doe"}
+
+age: 30
+# Equivalent JSON: {"age": 30}
+
+# Spaces after colon are REQUIRED
+# name:John Doe  <- WRONG (no space after colon)
+# name: John Doe <- CORRECT
+
+# Strings usually don't need quotes
+# Unlike JSON where quotes are mandatory for strings
+city: New York
+# JSON would need: "city": "New York"
+
+# But quotes work too (for special characters)
+message: "Hello, World!"
+# Single quotes also work (no escaping inside)
+greeting: 'Don\'t worry, be happy'  # Escaped single quote
+
+# ============================================
+# WHY YAML OVER JSON?
+# ============================================
+# JSON:  {"name": "John", "age": 30, "city": "New York"}
+# YAML:  (what you see above - much cleaner!)
+
+# YAML is perfect for CONFIG FILES where humans read/write
+# JSON is better for APIs where machines read/write

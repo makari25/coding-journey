@@ -1,0 +1,146 @@
+# ============================================
+# KUBERNETES MULTI-DOCUMENT YAML
+# ============================================
+# Real-world K8s manifests using multiple documents
+
+# ============================================
+# NAMESPACE
+# ============================================
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: myapp
+  labels:
+    app: myapp
+    environment: production
+...
+
+# ============================================
+# DEPLOYMENT
+# ============================================
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp-deployment
+  namespace: myapp
+  labels:
+    app: myapp
+    component: backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: myapp
+  template:
+    metadata:
+      labels:
+        app: myapp
+        component: backend
+    spec:
+      containers:
+        - name: myapp
+          image: myapp:1.0.0
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DATABASE_HOST
+              value: "db-service"
+            - name: DATABASE_PORT
+              value: "5432"
+            - name: REDIS_HOST
+              value: "redis-service"
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "100m"
+            limits:
+              memory: "128Mi"
+              cpu: "200m"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          volumeMounts:
+            - name: config
+              mountPath: /app/config
+      volumes:
+        - name: config
+          configMap:
+            name: myapp-config
+...
+
+# ============================================
+# SERVICE
+# ============================================
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: myapp-service
+  namespace: myapp
+spec:
+  selector:
+    app: myapp
+  ports:
+    - port: 80
+      targetPort: 8080
+  type: ClusterIP
+...
+
+# ============================================
+# CONFIGMAP
+# ============================================
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: myapp-config
+  namespace: myapp
+data:
+  config.yaml: |
+    server:
+      port: 8080
+    logging:
+      level: info
+      format: json
+  features.json: |
+    {
+      "dark_mode": true,
+      "new_ui": false
+    }
+...
+
+# ============================================
+# HORIZONTAL POD AUTOSCALER
+# ============================================
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: myapp-hpa
+  namespace: myapp
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: myapp-deployment
+  minReplicas: 3
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+...

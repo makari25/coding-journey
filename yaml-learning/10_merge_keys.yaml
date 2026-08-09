@@ -1,0 +1,189 @@
+# ============================================
+# MERGE KEYS (<<)
+# ============================================
+# The << key is special - it merges a mapping
+# Deeply merges nested structures
+
+# ============================================
+# BASIC MERGE
+# ============================================
+
+base_config: &base_config
+  app_name: MyApp
+  version: 1.0
+  debug: false
+  logging:
+    level: info
+    format: json
+
+development:
+  <<: *base_config
+  debug: true                    # Override
+  logging:
+    <<: *base_config             # Need to merge nested too!
+    level: debug                 # Override nested
+    # format: json              # Inherited
+
+# Result:
+# development:
+#   app_name: MyApp
+#   version: 1.0
+#   debug: true
+#   logging:
+#     level: debug
+#     format: json
+
+# ============================================
+# SHALLOW VS DEEP MERGE
+# ============================================
+
+# IMPORTANT: << does SHALLOW merge
+# Nested objects are REPLACED, not merged
+
+shallow_base: &shallow_base
+  database:
+    host: localhost
+    port: 5432
+  cache:
+    type: redis
+    ttl: 3600
+
+shallow_merge:
+  <<: *shallow_base
+  database:
+    host: production.db.com     # This REPLACES entire database object!
+    # port: 5432 is LOST!
+
+# To deep merge, you must explicitly merge each level:
+deep_merge:
+  <<: *shallow_base
+  database:
+    <<: *shallow_base           # Merge base database
+    host: production.db.com     # Override only host
+    # port: 5432 is KEPT!
+  cache:
+    <<: *shallow_base           # Merge base cache
+    ttl: 7200                   # Override only ttl
+    # type: redis is KEPT!
+
+# ============================================
+# MULTIPLE MERGE SOURCES
+# ============================================
+
+auth_config: &auth_config
+  auth:
+    enabled: true
+    provider: oauth2
+
+rate_limit_config: &rate_limit_config
+  rate_limit:
+    requests: 100
+    window: 60
+
+security_config: &security_config
+  security:
+    headers:
+      - X-Frame-Options
+      - X-Content-Type-Options
+
+# Merge all three
+api_gateway:
+  <<: [*auth_config, *rate_limit_config, *security_config]
+  name: API Gateway
+  port: 8080
+  # Now has: auth, rate_limit, security from all sources
+
+# ============================================
+# MERGE ORDER MATTERS
+# ============================================
+
+first: &first
+  key: first_value
+  shared: from_first
+
+second: &second
+  key: second_value
+  shared: from_second
+
+# Later merges override earlier ones
+order_test:
+  <<: [*first, *second]
+  # key: second_value (second wins)
+  # shared: from_second (second wins)
+
+reverse_order:
+  <<: [*second, *first]
+  # key: first_value (first wins)
+  # shared: from_first (first wins)
+
+# ============================================
+# MERGE WITH INLINE OVERRIDE
+# ============================================
+
+template: &template
+  color: blue
+  size: medium
+  border: 1px
+
+customized:
+  <<: *template
+  color: red       # Override specific keys
+  size: large
+  shadow: true     # Add new keys
+
+# ============================================
+# COMMON PATTERNS
+# ============================================
+
+# Pattern 1: Environment configs
+common: &common
+  app_name: MyApp
+  version: "1.0.0"
+  features:
+    - auth
+    - logging
+
+environments:
+  development:
+    <<: *common
+    env: development
+    debug: true
+    
+  staging:
+    <<: *common
+    env: staging
+    debug: false
+    
+  production:
+    <<: *common
+    env: production
+    debug: false
+    features:
+      <<: *common
+      
+
+# Pattern 2: Service templates
+service_template: &service_template
+  replicas: 1
+  resources:
+    limits:
+      cpu: 100m
+      memory: 128Mi
+    requests:
+      cpu: 50m
+      memory: 64Mi
+
+services:
+  api:
+    <<: *service_template
+    name: api-service
+    replicas: 3          # Override
+    
+  worker:
+    <<: *service_template
+    name: worker-service
+    resources:
+      <<: *service_template
+      limits:
+        <<: *service_template
+        memory: 256Mi    # Override nested

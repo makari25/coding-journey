@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ============================================ -->
+<!-- SAME DATA IN XML FOR COMPARISON             -->
+<!-- ============================================ -->
+
+<!-- 
+  YAML:
+  user:
+    name: John Doe
+    age: 30
+    email: john@example.com
+    roles:
+      - admin
+      - user
+-->
+
+<user>
+  <name>John Doe</name>
+  <age>30</age>
+  <email>john@example.com</email>
+  <roles>
+    <role>admin</role>
+    <role>user</role>
+  </roles>
+</user>
+
+<!--
+  COMPARISON:
+  
+  YAML (24 chars content):
+    name: John Doe
+    age: 30
+  
+  JSON (30 chars content):
+    "name": "John Doe",
+    "age": 30
+  
+  XML (45 chars content):
+    <name>John Doe</name>
+    <age>30</age>
+  
+  YAML is most concise for configs!
+  XML is most verbose but has schema validation (XSD)
+  JSON is middle ground, best for APIs
+-->

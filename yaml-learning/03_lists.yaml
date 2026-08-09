@@ -1,0 +1,108 @@
+# ============================================
+# LISTS (Arrays/Sequences)
+# ============================================
+# YAML lists use hyphen (-) with indentation
+# Unlike JSON: [item1, item2, item3]
+# Like Python: [item1, item2, item3] (but different syntax)
+
+# ============================================
+# BASIC LIST
+# ============================================
+
+# Each item starts with - (hyphen and space)
+fruits:
+  - apple
+  - banana
+  - cherry
+# Equivalent JSON: {"fruits": ["apple", "banana", "cherry"]}
+# Equivalent Python: {"fruits": ["apple", "banana", "cherry"]}
+
+# ============================================
+# INLINE LIST (Flow Style)
+# ============================================
+# Like JSON/Python array syntax
+colors: [red, green, blue]
+# Same as:
+# colors:
+#   - red
+#   - green
+#   - blue
+
+# Use block style for readability, flow style for simple short lists
+
+# ============================================
+# LIST OF NUMBERS
+# ============================================
+
+numbers:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+# JSON: {"numbers": [1, 2, 3, 4, 5]}
+
+# Inline numbers
+primes: [2, 3, 5, 7, 11, 13, 17, 19]
+
+# ============================================
+# LIST OF BOOLEANS
+# ============================================
+
+flags:
+  - true
+  - false
+  - true
+# JSON: {"flags": [true, false, true]}
+
+# ============================================
+# MIXED TYPE LIST
+# ============================================
+# Unlike many languages, YAML lists can have mixed types
+# Like Python lists, unlike Java arrays
+
+mixed:
+  - hello        # string
+  - 42           # integer
+  - 3.14         # float
+  - true         # boolean
+  - null         # null
+  - [1, 2, 3]    # nested list
+# JSON: {"mixed": ["hello", 42, 3.14, true, null, [1, 2, 3]]}
+
+# ============================================
+# EMPTY LIST
+# ============================================
+
+empty_list: []
+# Or:
+# empty_list:
+
+# ============================================
+# LIST AT ROOT LEVEL
+# ============================================
+# YAML can have a list as the root document
+# (unlike JSON which requires object as root in many contexts)
+
+# Uncomment to make this the root:
+# - item1
+# - item2
+# - item3
+
+# ============================================
+# LIST WITH COMMENTS
+# ============================================
+
+servers:
+  - server1       # Production server
+  - server2       # Staging server
+  - server3       # Development server
+# Comments help document each item (not possible in JSON!)
+
+# ============================================
+# WHY HYPHEN (-) FOR LISTS?
+# ============================================
+# The - is a "sequence indicator" in YAML
+# It's part of the "block collection" syntax
+# Alternative would be brackets [] but that's "flow style"
+# Block style is more readable for long lists

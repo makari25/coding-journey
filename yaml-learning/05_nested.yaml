@@ -1,0 +1,154 @@
+# ============================================
+# NESTED STRUCTURES
+# ============================================
+# Combining dictionaries and lists
+# This is where YAML really shines over JSON
+
+# ============================================
+# NESTED DICTIONARIES
+# ============================================
+
+database:
+  host: localhost
+  port: 5432
+  credentials:
+    username: admin
+    password: secret123
+  options:
+    ssl: true
+    timeout: 30
+    retry:
+      enabled: true
+      max_attempts: 3
+      backoff: 1000
+# JSON equivalent (much harder to read!):
+# {
+#   "database": {
+#     "host": "localhost",
+#     "port": 5432,
+#     "credentials": {
+#       "username": "admin",
+#       "password": "secret123"
+#     },
+#     "options": {
+#       "ssl": true,
+#       "timeout": 30,
+#       "retry": {
+#         "enabled": true,
+#         "max_attempts": 3,
+#         "backoff": 1000
+#       }
+#     }
+#   }
+# }
+
+# ============================================
+# LIST OF DICTIONARIES (Very Common!)
+# ============================================
+
+users:
+  - name: Alice
+    age: 30
+    email: alice@example.com
+  - name: Bob
+    age: 25
+    email: bob@example.com
+  - name: Charlie
+    age: 35
+    email: charlie@example.com
+# JSON:
+# "users": [
+#   {"name": "Alice", "age": 30, "email": "alice@example.com"},
+#   {"name": "Bob", "age": 25, "email": "bob@example.com"},
+#   {"name": "Charlie", "age": 35, "email": "charlie@example.com"}
+# ]
+
+# ============================================
+# DICTIONARY WITH LISTS
+# ============================================
+
+server:
+  name: production
+  ports:
+    - 80
+    - 443
+    - 8080
+  allowed_ips:
+    - 192.168.1.1
+    - 192.168.1.2
+    - 10.0.0.1
+
+# ============================================
+# DEEPLY NESTED (Use Sparingly!)
+# ============================================
+
+# Deep nesting is hard to read - keep it reasonable
+deep:
+  level1:
+    level2:
+      level3:
+        level4:
+          value: I'm deeply nested
+          another: value here
+# Rule of thumb: Max 3-4 levels deep
+
+# ============================================
+# MIXED NESTING
+# ============================================
+
+organization:
+  name: Acme Corp
+  departments:
+    - name: Engineering
+      employees:
+        - name: Alice
+          role: Developer
+          skills:
+            - Go
+            - Python
+            - Kubernetes
+        - name: Bob
+          role: DevOps
+          skills:
+            - Docker
+            - AWS
+            - Terraform
+    - name: Marketing
+      employees:
+        - name: Charlie
+          role: Manager
+          skills:
+            - SEO
+            - Analytics
+
+# ============================================
+# NESTED FLOW STYLE (Compact)
+# ============================================
+
+compact:
+  server: {host: localhost, port: 8080}
+  database: {host: localhost, port: 5432, name: mydb}
+  features: [auth, logging, monitoring]
+# Use for simple nested structures only
+
+# ============================================
+# COMPARISON: YAML vs JSON for nesting
+# ============================================
+# YAML's indentation makes nesting visually clear
+# JSON's braces make nesting hard to track
+# 
+# YAML:
+#   server:
+#     config:
+#       ssl: true
+#       port: 443
+#
+# JSON:
+#   "server": {
+#     "config": {
+#       "ssl": true,
+#       "port": 443
+#     }
+#   }
+#
+# For deeply nested configs, YAML is much more readable!
