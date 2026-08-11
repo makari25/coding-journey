@@ -41,6 +41,7 @@ I created this repository to:
 | Ruby                  | ✅ Completed | 07 Jul 2025 | Variables, Methods, Classes, Modules ...                                                                     |
 | Java                  | ✅ Completed | 06 Aug 2025 | OOP, Classes, Objects, Inheritance, Polymorphism  ...                                                        |
 | Go                    | ✅ Completed | 04 Aug 2026 | Variables, Functions, Structs, Packages, Goroutines (Basics)  ...                                            |
+| YAML                  | ✅ Completed | 05 Aug 2026 | basics, scalars, dictionary, docker compose, kurbenetes, ci cd pipeline  ...                                 |
 
 ---
 
