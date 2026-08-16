@@ -28,22 +28,23 @@ I created this repository to:
 | HTML                  | ✅ Completed | 11 Nov 2024 | HTML5, Forms, Tables, Lists, Images, Media, Iframes, Semantic Elements                                    |
 | CSS                   | ✅ Completed | 16 Dec 2024 | Selectors, Box Model, Positioning, Flexbox, Animations, Transforms, Gradients, Shadows, Responsive Design |
 | JavaScript            | ✅ Completed | 29 May 2025 | Variables, Functions, Arrays, Objects, DOM, Events, ES6+, Async JavaScript                                |
+| React.js              | ✅ Completed | 06 Jun 2025 | Components, JSX, Props, State, Hooks, Routing                                                             |
+| Vue.js                | ✅ Completed | 13 Jun 2025 | Components, Directives, Reactivity, Vue CLI  ...                                                          |
 | jQuery                | ✅ Completed | 21 Jun 2025 | Selectors, Events, Effects, DOM Manipulation, AJAX                                                        |
 | Bootstrap             | ✅ Completed | 01 Jul 2025 | Grid System, Components, Utilities, Responsive Layouts                                                    |
-| AngularJS             | ✅ Completed | 17 Jul 2025 | Modules, Controllers, Directives, Services                                                                |
-| React.js              | ✅ Completed | 06 Jun 2025 | Components, JSX, Props, State, Hooks, Routing                                                             |
-| Vue.js                | ✅ Completed | 06 Jun 2025 | Components, Directives, Reactivity, Vue CLI  ...                                                             |
 | Node.js               | ✅ Completed | 05 Jul 2025 | Modules, File System, NPM, HTTP, Express Integration                                                      |
+| Ruby                  | ✅ Completed | 07 Jul 2025 | Variables, Methods, Classes, Modules ...                                                                     |
+| Python                | ✅ Completed | 16 Jul 2025 | Variables, Functions, OOP, File Handling, Modules                                                         |
+| AngularJS             | ✅ Completed | 20 Jul 2025 | Modules, Controllers, Directives, Services                                                                |
+| PHP                   | ✅ Completed | 29 Jul 2025 | Syntax, Forms, Sessions, MySQL Integration ...                                                                |
+| Java                  | ✅ Completed | 06 Aug 2025 | OOP, Classes, Objects, Inheritance, Polymorphism  ...                                                        |
 | Express.js            | ✅ Completed | 18 Feb 2026 | Routing, Middleware, REST APIs, CRUD Operations                                                           |
 | Express.js (Advanced) | ✅ Completed | 18 Feb 2026 | Advanced Express Concepts and Practice                                                                    |
-| Python                | ✅ Completed | 16 Jul 2025 | Variables, Functions, OOP, File Handling, Modules                                                         |
-| PHP                   | ✅ Completed | 21 Jul 2025 | Syntax, Forms, Sessions, MySQL Integration ...                                                                |
-| Ruby                  | ✅ Completed | 07 Jul 2025 | Variables, Methods, Classes, Modules ...                                                                     |
-| Java                  | ✅ Completed | 06 Aug 2025 | OOP, Classes, Objects, Inheritance, Polymorphism  ...                                                        |
+| Typescript            | ✅ Completed | 05 Feb 2026 | basics, interfaces types, classes_oop, functions, async, utils
+                        |
 | Go                    | ✅ Completed | 04 Aug 2026 | Variables, Functions, Structs, Packages, Goroutines (Basics)  ...                                            |
 | YAML                  | ✅ Completed | 05 Aug 2026 | basics, scalars, dictionary, docker compose, kurbenetes, ci cd pipeline  ...                                 |
-| Typescript            | ✅ Completed | 05 Feb 2026 | basics, interfaces types, classes_oop, functions, async, utils
-| Kotlin                | ✅ Completed | 16 Aug 2026 | variables, Operators, scope_functions, exceptions, classes, collection ...
+| Kotlin                | ✅ Completed | 16 Aug 2026 | variables, Operators, scope_functions, exceptions, classes, collection ...                                |
 
 ---
 
