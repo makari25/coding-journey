@@ -37,13 +37,13 @@ I created this repository to:
 | Python                | ✅ Completed | 16 Jul 2025 | Variables, Functions, OOP, File Handling, Modules                                                         |
 | AngularJS             | ✅ Completed | 20 Jul 2025 | Modules, Controllers, Directives, Services                                                                |
 | PHP                   | ✅ Completed | 29 Jul 2025 | Syntax, Forms, Sessions, MySQL Integration ...                                                                |
-| Java                  | ✅ Completed | 06 Aug 2025 | OOP, Classes, Objects, Inheritance, Polymorphism  ...                                                        |
+| Java                  | ✅ Completed | 06 Aug 2025 | OOP, Classes, Objects, Inheritance, Polymorphism  ...                                                     |
 | Express.js            | ✅ Completed | 18 Feb 2026 | Routing, Middleware, REST APIs, CRUD Operations                                                           |
 | Express.js (Advanced) | ✅ Completed | 18 Feb 2026 | Advanced Express Concepts and Practice                                                                    |
 | Typescript            | ✅ Completed | 05 Feb 2026 | basics, interfaces types, classes_oop, functions, async, utils
                         |
-| Go                    | ✅ Completed | 04 Aug 2026 | Variables, Functions, Structs, Packages, Goroutines (Basics)  ...                                            |
-| YAML                  | ✅ Completed | 05 Aug 2026 | basics, scalars, dictionary, docker compose, kurbenetes, ci cd pipeline  ...                                 |
+| Go                    | ✅ Completed | 04 Aug 2026 | Variables, Functions, Structs, Packages, Goroutines (Basics)  ...                                         |
+| YAML                  | ✅ Completed | 05 Aug 2026 | basics, scalars, dictionary, docker compose, kurbenetes, ci cd pipeline  ...                              |
 | Kotlin                | ✅ Completed | 16 Aug 2026 | variables, Operators, scope_functions, exceptions, classes, collection ...                                
 
 ---
