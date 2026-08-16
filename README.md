@@ -44,7 +44,7 @@ I created this repository to:
                         |
 | Go                    | ✅ Completed | 04 Aug 2026 | Variables, Functions, Structs, Packages, Goroutines (Basics)  ...                                            |
 | YAML                  | ✅ Completed | 05 Aug 2026 | basics, scalars, dictionary, docker compose, kurbenetes, ci cd pipeline  ...                                 |
-| Kotlin                | ✅ Completed | 16 Aug 2026 | variables, Operators, scope_functions, exceptions, classes, collection ...                                |
+| Kotlin                | ✅ Completed | 16 Aug 2026 | variables, Operators, scope_functions, exceptions, classes, collection ...                                
 
 ---
 
