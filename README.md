@@ -42,6 +42,8 @@ I created this repository to:
 | Java                  | ✅ Completed | 06 Aug 2025 | OOP, Classes, Objects, Inheritance, Polymorphism  ...                                                        |
 | Go                    | ✅ Completed | 04 Aug 2026 | Variables, Functions, Structs, Packages, Goroutines (Basics)  ...                                            |
 | YAML                  | ✅ Completed | 05 Aug 2026 | basics, scalars, dictionary, docker compose, kurbenetes, ci cd pipeline  ...                                 |
+| Typescript            | ✅ Completed | 05 Feb 2026 | basics, interfaces types, classes_oop, functions, async, utils
+| Kotlin                | ✅ Completed | 16 Aug 2026 | variables, Operators, scope_functions, exceptions, classes, collection ...
 
 ---
 
