@@ -38,6 +38,9 @@ I created this repository to:
 | AngularJS             | ✅ Completed | 20 Jul 2025 | Modules, Controllers, Directives, Services                                                                |
 | PHP                   | ✅ Completed | 29 Jul 2025 | Syntax, Forms, Sessions, MySQL Integration ...                                                                |
 | Java                  | ✅ Completed | 06 Aug 2025 | OOP, Classes, Objects, Inheritance, Polymorphism  ...                                                     |
+| Mongo DB              | ✅ Completed | 17 Sep 2025 | NoSQL concepts, document structures, CRUD operations, indexing, and aggregation                                                     |
+| MySQL                 | ✅ Completed | 23 Sep 2025 | database creation, data types, basic queries,  filtering with WHERE, sorting and grouping, table joins, indexes, constraints, functions, transactions, and user management                                                     |
+| Postgresql            | ✅ Completed | 28 Dec 2025 | basic data types and CRUD commands to advanced indexing, performance tuning, and cluster administration                                                     |
 | Express.js            | ✅ Completed | 18 Feb 2026 | Routing, Middleware, REST APIs, CRUD Operations                                                           |
 | Express.js (Advanced) | ✅ Completed | 18 Feb 2026 | Advanced Express Concepts and Practice                                                                    |
 | Typescript            | ✅ Completed | 05 Feb 2026 | basics, interfaces types, classes_oop, functions, async, utils ...                                        |
