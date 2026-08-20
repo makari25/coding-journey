@@ -23,8 +23,8 @@ I created this repository to:
 
 # 📚 Learning Progress
 
-| Technology            | Status      | Completed   | Topics Covered                                                                                            |
-| --------------------- | ----------- | ----------- | --------------------------------------------------------------------------------------------------------- |
+| Technology            | Status      | Completed   | Topics Covered                                                                                              |
+| --------------------- | ----------- | ----------- | ---------------------------------------------------------------------------------------------------------   |
 | HTML                  | ✅ Completed | 11 Nov 2024 | HTML5, Forms, Tables, Lists, Images, Media, Iframes, Semantic Elements                                    |
 | CSS                   | ✅ Completed | 16 Dec 2024 | Selectors, Box Model, Positioning, Flexbox, Animations, Transforms, Gradients, Shadows, Responsive Design |
 | JavaScript            | ✅ Completed | 29 May 2025 | Variables, Functions, Arrays, Objects, DOM, Events, ES6+, Async JavaScript                                |
@@ -44,6 +44,7 @@ I created this repository to:
 | Express.js            | ✅ Completed | 18 Feb 2026 | Routing, Middleware, REST APIs, CRUD Operations                                                           |
 | Express.js (Advanced) | ✅ Completed | 18 Feb 2026 | Advanced Express Concepts and Practice                                                                    |
 | Typescript            | ✅ Completed | 05 Feb 2026 | basics, interfaces types, classes_oop, functions, async, utils ...                                        |
+| C                     | ✅ Completed | 12 mar 2026 | Input and Output, operators, loops, constants, Variables and Data Types, Functions,  Pointers ...                                        |
 | Go                    | ✅ Completed | 04 Aug 2026 | Variables, Functions, Structs, Packages, Goroutines (Basics)  ...                                         |
 | YAML                  | ✅ Completed | 05 Aug 2026 | basics, scalars, dictionary, docker compose, kurbenetes, ci cd pipeline  ...                              |
 | Kotlin                | ✅ Completed | 16 Aug 2026 | variables, Operators, scope_functions, exceptions, classes, collection ...                                
