@@ -45,6 +45,7 @@ I created this repository to:
 | Express.js (Advanced) | ✅ Completed | 18 Feb 2026 | Advanced Express Concepts and Practice                                                                    |
 | Typescript            | ✅ Completed | 05 Feb 2026 | basics, interfaces types, classes_oop, functions, async, utils ...                                        |
 | C                     | ✅ Completed | 12 mar 2026 | Input and Output, operators, loops, constants, Variables and Data Types, Functions,  Pointers ...                                        |
+|Windows Batch          | ✅ Completed | 14 mar 2026 | Call and Functions, Choice and Timeout, cmd line arguments, Create, Copy, Move, Delete, Rename, Reading files, scheduling tasks  ...                                         |
 | Go                    | ✅ Completed | 04 Aug 2026 | Variables, Functions, Structs, Packages, Goroutines (Basics)  ...                                         |
 | YAML                  | ✅ Completed | 05 Aug 2026 | basics, scalars, dictionary, docker compose, kurbenetes, ci cd pipeline  ...                              |
 | Kotlin                | ✅ Completed | 16 Aug 2026 | variables, Operators, scope_functions, exceptions, classes, collection ...                                
