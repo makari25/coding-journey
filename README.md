@@ -1,6 +1,5 @@
 # 🚀 Coding Journey
 
-Welcome to my personal programming learning repository.
 
 This repository contains my programming journey, documenting every language, framework, and technology I have learned. It serves as my personal knowledge base, practice repository, and a record of my continuous growth as a software developer.
 
