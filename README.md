@@ -47,7 +47,8 @@ I created this repository to:
 |Windows Batch          | ✅ Completed | 14 mar 2026 | Call and Functions, Choice and Timeout, cmd line arguments, Create, Copy, Move, Delete, Rename, Reading files, scheduling tasks  ...                                         |
 | Go                    | ✅ Completed | 04 Aug 2026 | Variables, Functions, Structs, Packages, Goroutines (Basics)  ...                                         |
 | YAML                  | ✅ Completed | 05 Aug 2026 | basics, scalars, dictionary, docker compose, kurbenetes, ci cd pipeline  ...                              |
-| Kotlin                | ✅ Completed | 16 Aug 2026 | variables, Operators, scope_functions, exceptions, classes, collection ...                                
+| Kotlin                | ✅ Completed | 16 Aug 2026 | variables, Operators, scope_functions, exceptions, classes, collection,       ...                         |
+| c#                    | ✅ Completed | 25 Aug 2026 | basics, data, functions, Control Flow, memory, OOP, template, STL, File I/O, Error Handling ...      |                        
 
 ---
 
