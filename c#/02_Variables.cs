@@ -39,3 +39,8 @@ namespace VariablesApp
         }
     }
 }
+//how to run
+//dotnet new console -n VariablesApp
+//cd VariablesApp
+//::Replace Program.cs content
+//dotnet run
